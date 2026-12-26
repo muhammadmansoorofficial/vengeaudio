@@ -1,0 +1,4540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VengeAudio by EnderPearlPilot</title>
+  <meta name="description" content="Single-file browser audio studio with 220+ presets for 8D/16D spatial audio, slowed and reverb, Desi vibes, voice moods, live preview, and 16-bit WAV export." />
+  <meta property="og:title" content="VengeAudio by EnderPearlPilot" />
+  <meta property="og:description" content="Single-file browser audio studio with 220+ presets for 8D/16D spatial audio, slowed and reverb, Desi vibes, voice moods, live preview, and 16-bit WAV export." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    (function () {
+      try {
+        var valid = ["daylight-studio","lahore-midnight","truck-art-neon","multan-blue-pottery","northern-pine","karachi-dusk","coke-studio-stage","classic-oled-dark"];
+        var t = localStorage.getItem("vengeaudio_theme_v1");
+        if (!localStorage.getItem("vengeaudio_white_default_v1")) {
+          t = "daylight-studio";
+          localStorage.setItem("vengeaudio_theme_v1", t);
+          localStorage.setItem("vengeaudio_white_default_v1", "1");
+        }
+        document.documentElement.dataset.theme = valid.indexOf(t) >= 0 ? t : "daylight-studio";
+      } catch (e) {
+        document.documentElement.dataset.theme = "daylight-studio";
+      }
+    })();
+  </script>
+  <style>
+    :root,
+    [data-theme="lahore-midnight"] {
+      --bg: #0b1020;
+      --bg-elevated: #121a30;
+      --bg-elevated-strong: #18223e;
+      --bg-active: #162e36;
+      --bg-well: #080c18;
+      --bg-soft: #19243f;
+      --bg-soft-hover: #223052;
+      --border: #273454;
+      --border-strong: #24b47e;
+      --text: #f4f3ee;
+      --text-secondary: #c9d0df;
+      --text-muted: #8e9ab3;
+      --accent-green: #147850;
+      --accent-green-hover: #199161;
+      --accent-bright: #24b47e;
+      --accent-white: #f4f3ee;
+      --on-accent: #f4f3ee;
+      --accent-gold: #d9a441;
+      --export-bg: #d9a441;
+      --export-bg-hover: #e4b252;
+      --export-fg: #0b1020;
+      --play-bg: #24b47e;
+      --play-bg-hover: #2ec98e;
+      --play-fg: #071410;
+      --danger: #e06666;
+      --err-bg: #2d1418;
+      --err-fg: #f8d4d4;
+      --success: #24b47e;
+      --wave-bar: rgba(244, 243, 238, 0.22);
+      --wave-fill: rgba(36, 180, 126, 0.24);
+      --jali-color: #d9a441;
+      --jali-opacity: 0.055;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --radius-pill: 999px;
+      --font-sans: "Plus Jakarta Sans", "Outfit", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="truck-art-neon"] {
+      --bg: #10131a;
+      --bg-elevated: #181d28;
+      --bg-elevated-strong: #212838;
+      --bg-active: #1b2c35;
+      --bg-well: #0b0d13;
+      --bg-soft: #202736;
+      --bg-soft-hover: #2a3347;
+      --border: #2e384e;
+      --border-strong: #e59a24;
+      --text: #faf6f0;
+      --text-secondary: #d2d6df;
+      --text-muted: #96a0b2;
+      --accent-green: #168c8c;
+      --accent-green-hover: #1ca3a3;
+      --accent-bright: #e59a24;
+      --accent-white: #faf6f0;
+      --on-accent: #faf6f0;
+      --accent-gold: #d9485f;
+      --export-bg: #e59a24;
+      --export-bg-hover: #f0ab3c;
+      --export-fg: #10131a;
+      --play-bg: #1cb5b5;
+      --play-bg-hover: #26c9c9;
+      --play-fg: #081316;
+      --danger: #e2586c;
+      --err-bg: #32141c;
+      --err-fg: #f8d4dc;
+      --success: #1cb5b5;
+      --wave-bar: rgba(250, 246, 240, 0.22);
+      --wave-fill: rgba(229, 154, 36, 0.22);
+      --jali-color: #1cb5b5;
+      --jali-opacity: 0.055;
+    }
+
+    [data-theme="multan-blue-pottery"] {
+      --bg: #08172e;
+      --bg-elevated: #0f2547;
+      --bg-elevated-strong: #16315c;
+      --bg-active: #173a69;
+      --bg-well: #050f1f;
+      --bg-soft: #142e57;
+      --bg-soft-hover: #1d3f75;
+      --border: #24477d;
+      --border-strong: #4aa8e8;
+      --text: #f6f4ee;
+      --text-secondary: #c4d5ec;
+      --text-muted: #89a7cc;
+      --accent-green: #1b68a8;
+      --accent-green-hover: #227cc7;
+      --accent-bright: #4aa8e8;
+      --accent-white: #f6f4ee;
+      --on-accent: #f6f4ee;
+      --accent-gold: #d4a24c;
+      --export-bg: #f6f4ee;
+      --export-bg-hover: #e2e8f2;
+      --export-fg: #08172e;
+      --play-bg: #4aa8e8;
+      --play-bg-hover: #62b7f0;
+      --play-fg: #051326;
+      --danger: #e06b6b;
+      --err-bg: #2e151d;
+      --err-fg: #f8d6d6;
+      --success: #4aa8e8;
+      --wave-bar: rgba(246, 244, 238, 0.22);
+      --wave-fill: rgba(74, 168, 232, 0.24);
+      --jali-color: #4aa8e8;
+      --jali-opacity: 0.06;
+    }
+
+    [data-theme="northern-pine"] {
+      --bg: #06150e;
+      --bg-elevated: #0c2419;
+      --bg-elevated-strong: #113022;
+      --bg-active: #143a29;
+      --bg-well: #05110b;
+      --bg-soft: #133123;
+      --bg-soft-hover: #1a412f;
+      --border: #1e4b36;
+      --border-strong: #2eb872;
+      --text: #f5f8f6;
+      --text-secondary: #cbe0d4;
+      --text-muted: #8ab09b;
+      --accent-green: #016a3e;
+      --accent-green-hover: #01824c;
+      --accent-bright: #22b573;
+      --accent-white: #f5f8f6;
+      --on-accent: #f5f8f6;
+      --accent-gold: #d9a441;
+      --export-bg: #f5f8f6;
+      --export-bg-hover: #dcebe2;
+      --export-fg: #062315;
+      --play-bg: #22b573;
+      --play-bg-hover: #2cd085;
+      --play-fg: #05110b;
+      --danger: #e06666;
+      --err-bg: #2d1416;
+      --err-fg: #f8d4d4;
+      --success: #22b573;
+      --wave-bar: rgba(245, 248, 246, 0.2);
+      --wave-fill: rgba(34, 181, 115, 0.22);
+      --jali-color: #22b573;
+      --jali-opacity: 0.05;
+    }
+
+    [data-theme="karachi-dusk"] {
+      --bg: #141215;
+      --bg-elevated: #201c22;
+      --bg-elevated-strong: #2b262e;
+      --bg-active: #332426;
+      --bg-well: #0e0c0f;
+      --bg-soft: #29232c;
+      --bg-soft-hover: #362e3a;
+      --border: #3e3540;
+      --border-strong: #e06b57;
+      --text: #f8f4f0;
+      --text-secondary: #d8cec9;
+      --text-muted: #a69894;
+      --accent-green: #b84c3c;
+      --accent-green-hover: #cf5a48;
+      --accent-bright: #e06b57;
+      --accent-white: #f8f4f0;
+      --on-accent: #f8f4f0;
+      --accent-gold: #e5c8a2;
+      --export-bg: #e5c8a2;
+      --export-bg-hover: #f0d7b6;
+      --export-fg: #1a1314;
+      --play-bg: #e06b57;
+      --play-bg-hover: #eb7c69;
+      --play-fg: #180c0a;
+      --danger: #e06666;
+      --err-bg: #321618;
+      --err-fg: #f8d4d4;
+      --success: #e5c8a2;
+      --wave-bar: rgba(248, 244, 240, 0.2);
+      --wave-fill: rgba(224, 107, 87, 0.24);
+      --jali-color: #e5c8a2;
+      --jali-opacity: 0.05;
+    }
+
+    [data-theme="coke-studio-stage"] {
+      --bg: #0d0c0b;
+      --bg-elevated: #181614;
+      --bg-elevated-strong: #23201c;
+      --bg-active: #2c241a;
+      --bg-well: #080706;
+      --bg-soft: #211e1a;
+      --bg-soft-hover: #2d2822;
+      --border: #363028;
+      --border-strong: #c98a3e;
+      --text: #f5f1e8;
+      --text-secondary: #d4cdc0;
+      --text-muted: #9c9385;
+      --accent-green: #9c6626;
+      --accent-green-hover: #b57930;
+      --accent-bright: #e0ad58;
+      --accent-white: #f5f1e8;
+      --on-accent: #f5f1e8;
+      --accent-gold: #e0ad58;
+      --export-bg: #e0ad58;
+      --export-bg-hover: #ecbc6c;
+      --export-fg: #120e09;
+      --play-bg: #e0ad58;
+      --play-bg-hover: #ecbc6c;
+      --play-fg: #120e09;
+      --danger: #d9625b;
+      --err-bg: #2e1514;
+      --err-fg: #f7d5d2;
+      --success: #e0ad58;
+      --wave-bar: rgba(245, 241, 232, 0.2);
+      --wave-fill: rgba(224, 173, 88, 0.22);
+      --jali-color: #c98a3e;
+      --jali-opacity: 0.055;
+    }
+
+    [data-theme="classic-oled-dark"] {
+      --bg: #050708;
+      --bg-elevated: #0d1114;
+      --bg-elevated-strong: #151b20;
+      --bg-active: #102429;
+      --bg-well: #020304;
+      --bg-soft: #13191e;
+      --bg-soft-hover: #1c252c;
+      --border: #222d36;
+      --border-strong: #22c1d6;
+      --text: #eef4f6;
+      --text-secondary: #bfd0d6;
+      --text-muted: #80969e;
+      --accent-green: #0f7b8a;
+      --accent-green-hover: #1393a5;
+      --accent-bright: #22c1d6;
+      --accent-white: #eef4f6;
+      --on-accent: #eef4f6;
+      --accent-gold: #e0b84c;
+      --export-bg: #22c1d6;
+      --export-bg-hover: #3ad0e3;
+      --export-fg: #031317;
+      --play-bg: #22c1d6;
+      --play-bg-hover: #3ad0e3;
+      --play-fg: #031317;
+      --danger: #e06666;
+      --err-bg: #2b1315;
+      --err-fg: #f8d4d4;
+      --success: #22c1d6;
+      --wave-bar: rgba(238, 244, 246, 0.2);
+      --wave-fill: rgba(34, 193, 214, 0.22);
+      --jali-color: #22c1d6;
+      --jali-opacity: 0.04;
+    }
+
+    [data-theme="daylight-studio"] {
+      --bg: #ffffff;
+      --bg-elevated: #f6faf7;
+      --bg-elevated-strong: #edf4f0;
+      --bg-active: #dcefe5;
+      --bg-well: #eef5f1;
+      --bg-soft: #e6f0ea;
+      --bg-soft-hover: #d6e7dd;
+      --border: #c6dbd0;
+      --border-strong: #016a3e;
+      --text: #102119;
+      --text-secondary: #2e4a3d;
+      --text-muted: #517062;
+      --accent-green: #016a3e;
+      --accent-green-hover: #01824c;
+      --accent-bright: #016a3e;
+      --accent-white: #102119;
+      --on-accent: #ffffff;
+      --accent-gold: #8c5c0e;
+      --export-bg: #016a3e;
+      --export-bg-hover: #01824c;
+      --export-fg: #ffffff;
+      --play-bg: #016a3e;
+      --play-bg-hover: #01824c;
+      --play-fg: #ffffff;
+      --danger: #b42c2c;
+      --err-bg: #fceaea;
+      --err-fg: #7e1c1c;
+      --success: #016a3e;
+      --wave-bar: rgba(16, 33, 25, 0.22);
+      --wave-fill: rgba(1, 106, 62, 0.18);
+      --jali-color: #016a3e;
+      --jali-opacity: 0.04;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    .dropzone:focus-visible,
+    .waveform-wrap:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       MAIN APP SHELL
+       ============================================================ */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1240px);
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 1;
+    }
+
+    /* Top Header */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-green);
+      border: 1px solid var(--accent-bright);
+      color: var(--on-accent);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--accent-white);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill.loaded {
+      border-color: var(--accent-bright);
+      background-color: var(--bg-active);
+      color: var(--accent-white);
+    }
+
+    .status-pill svg {
+      flex-shrink: 0;
+    }
+
+    .status-pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      padding: 44px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      cursor: pointer;
+      border: 1.5px dashed var(--border-strong);
+      margin: 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-well);
+      transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent-white);
+      background-color: var(--bg-elevated-strong);
+    }
+
+    .dropzone-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-green);
+      color: var(--on-accent);
+    }
+
+    .dropzone-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--accent-white);
+    }
+
+    .dropzone-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 50ch;
+    }
+
+    .dropzone-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .formats-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out), transform 0.14s var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-soft-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      border-color: var(--accent-bright);
+      background-color: var(--accent-green);
+      color: var(--on-accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-green-hover);
+      border-color: var(--accent-bright);
+    }
+
+    .btn-export {
+      border-color: var(--export-bg);
+      background-color: var(--export-bg);
+      color: var(--export-fg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-export:hover:not(:disabled) {
+      background-color: var(--export-bg-hover);
+      border-color: var(--export-bg-hover);
+    }
+
+    .btn-export-progress {
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent-bright);
+      opacity: 0.25;
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      transition: transform 0.12s linear;
+    }
+
+    .btn-export span, .btn-export svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .btn-icon.play-main {
+      width: 48px;
+      height: 48px;
+      border-color: var(--play-bg);
+      background-color: var(--play-bg);
+      color: var(--play-fg);
+    }
+
+    .btn-icon.play-main:hover:not(:disabled) {
+      background-color: var(--play-bg-hover);
+      border-color: var(--play-bg-hover);
+    }
+
+    .btn-toggle.active {
+      background-color: var(--accent-green);
+      border-color: var(--accent-bright);
+      color: var(--on-accent);
+    }
+
+    /* Decode Error Banner */
+    .error-banner {
+      display: none;
+      margin: 0 18px 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--err-bg);
+      border: 1px solid var(--danger);
+      color: var(--err-fg);
+      font-size: 0.88rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    .error-close {
+      background-color: transparent;
+      border: 0;
+      color: var(--err-fg);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .error-close:hover {
+      opacity: 0.8;
+    }
+
+    /* Player Workspace */
+    .player-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      padding: 22px;
+    }
+
+    .player-panel.visible {
+      display: flex;
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .track-meta-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    /* Animated circular headphone orbit indicator */
+    .orbit-indicator {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--bg-well);
+      border: 1px solid var(--border);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-indicator.spatial {
+      display: flex;
+      border-color: var(--accent-bright);
+    }
+
+    .orbit-canvas {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+
+    .orbit-label {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .orbit-indicator.spatial .orbit-label {
+      color: var(--accent-bright);
+    }
+
+    .track-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .track-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--accent-white);
+    }
+
+    .track-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dot-sep {
+      color: var(--text-muted);
+    }
+
+    .modified-tag {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .player-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Waveform Scrubber */
+    .waveform-wrap {
+      position: relative;
+      height: 92px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-well);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .waveform-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .waveform-tooltip {
+      position: absolute;
+      top: 8px;
+      transform: translateX(-50%);
+      padding: 3px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-elevated-strong);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-white);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .waveform-wrap:hover .waveform-tooltip {
+      opacity: 1;
+    }
+
+    /* Transport Row */
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .transport-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding-left: 4px;
+      white-space: nowrap;
+    }
+
+    .time-readout strong {
+      color: var(--accent-white);
+      font-weight: 600;
+    }
+
+    .transport-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Compact Segmented Control (Off | 8D | 16D) */
+    .spatial-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 9px;
+      background-color: var(--bg-well);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .spatial-seg button {
+      border: 0;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1;
+      padding: 6px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.14s var(--ease-out);
+    }
+
+    .spatial-seg button:hover {
+      color: var(--accent-white);
+    }
+
+    .spatial-seg button.active {
+      background-color: var(--accent-green);
+      color: var(--on-accent);
+    }
+
+    .spatial-seg button[data-mode="off"].active {
+      background-color: var(--bg-soft-hover);
+      color: var(--accent-white);
+    }
+
+    .spatial-seg--player button {
+      font-size: 0.78rem;
+      padding: 9px 12px;
+    }
+
+    /* ============================================================
+       COLLAPSIBLE FINE-TUNE DRAWER
+       ============================================================ */
+    .finetune-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-well);
+    }
+
+    .finetune-drawer.open {
+      display: block;
+    }
+
+    .finetune-inner {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .finetune-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .finetune-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent-white);
+    }
+
+    .finetune-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px 24px;
+    }
+
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-bright);
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--bg-soft-hover);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--bg-elevated);
+      border: 2px solid var(--accent-green);
+      transition: transform 0.14s var(--ease-out);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--bg-elevated);
+      border: 2px solid var(--accent-green);
+    }
+
+    /* ============================================================
+       SMART PRESET BROWSER
+       ============================================================ */
+    .browser-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .browser-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 520px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 42px 0 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      background-color: var(--bg-elevated-strong);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 0;
+      background-color: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background-color: var(--bg-soft-hover);
+      color: var(--accent-white);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preset-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Category Filter Chips */
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      background-color: var(--bg-soft-hover);
+      color: var(--accent-white);
+    }
+
+    .chip.active {
+      background-color: var(--accent-green);
+      border-color: var(--accent-bright);
+      color: var(--on-accent);
+    }
+
+    /* Preset Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .preset-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 15px 13px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      content-visibility: auto;
+      contain-intrinsic-size: auto 176px;
+      transition: transform 0.14s var(--ease-out);
+    }
+
+    .preset-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated-strong);
+    }
+
+    .preset-card.active {
+      border-color: var(--accent-bright);
+      background-color: var(--bg-active);
+    }
+
+    .preset-card-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preset-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preset-title-block {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .preset-category {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-card.active .preset-category {
+      color: var(--accent-bright);
+    }
+
+    .preset-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--accent-white);
+      line-height: 1.3;
+    }
+
+    .preset-desc {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .fav-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-btn:hover {
+      background-color: var(--bg-soft-hover);
+      color: var(--accent-gold);
+    }
+
+    .fav-btn.favorited {
+      color: var(--accent-gold);
+    }
+
+    .preset-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .preset-specs {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .preview-btn {
+      flex-shrink: 0;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-soft);
+      color: var(--accent-white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .preview-btn:hover {
+      background-color: var(--accent-green);
+      border-color: var(--accent-bright);
+      color: var(--on-accent);
+    }
+
+    .preset-card.active .preview-btn {
+      background-color: var(--export-bg);
+      border-color: var(--export-bg);
+      color: var(--export-fg);
+    }
+
+    .mini-orbit {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-bright);
+      position: relative;
+      vertical-align: -2px;
+      margin-right: 4px;
+    }
+
+    .mini-orbit::after {
+      content: "";
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--accent-white);
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: 50% 6.5px;
+      animation: orbitSpin 2.4s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 46px 24px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .studio-footer {
+      margin-top: 8px;
+      padding: 16px 4px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .watermark-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .shortcuts-hint {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background-color: var(--bg-elevated-strong);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-white);
+      font-size: 0.86rem;
+      font-weight: 500;
+      animation: toastIn 0.18s var(--ease-out);
+      pointer-events: auto;
+      max-width: 360px;
+    }
+
+    .toast.success {
+      border-color: var(--success);
+    }
+
+    .toast.error {
+      border-color: var(--danger);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle geometric jali tile accent (zero GPU hit, inherits theme color) */
+    .jali-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      color: var(--jali-color);
+      opacity: var(--jali-opacity);
+      overflow: hidden;
+    }
+
+    /* Compact persisted Theme Switcher */
+    .theme-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 190px;
+    }
+
+    .theme-select:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-soft-hover);
+    }
+
+    /* Animated Export Progress View */
+    .export-progress-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-well);
+      border: 1px solid var(--border-strong);
+    }
+
+    .export-progress-panel.visible {
+      display: flex;
+    }
+
+    .export-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .export-stage-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .export-stage-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .export-pct {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .export-track {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-soft-hover);
+      overflow: hidden;
+    }
+
+    .export-track-fill {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent-bright);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.14s linear;
+    }
+
+    .export-stages-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .export-stages-row .done {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .export-stages-row .current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Non-blocking Pakistani-Midnight Splash / Entry Gate */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 1;
+      transition: opacity 0.28s var(--ease-out);
+    }
+
+    .splash-screen.hiding {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      width: min(100%, 420px);
+      padding: 36px 28px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .splash-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background-color: var(--bg-well);
+      color: var(--accent-gold);
+    }
+
+    .splash-ring::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent-gold);
+      border-right-color: var(--accent-bright);
+      animation: orbitSpin 2.6s linear infinite;
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .splash-sub {
+      margin: -8px 0 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+    }
+
+    .splash-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .splash-btn {
+      margin-top: 6px;
+      min-width: 170px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 12px 12px 44px;
+        gap: 16px;
+      }
+
+      .studio-header {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .theme-select {
+        max-width: 100%;
+        flex: 1 1 140px;
+      }
+
+      .status-pill {
+        max-width: 100%;
+        flex: 1 1 auto;
+      }
+
+      .player-panel {
+        padding: 16px;
+      }
+
+      .player-top-actions {
+        width: 100%;
+      }
+
+      .player-top-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .transport-right {
+        width: 100%;
+      }
+
+      .transport-right .btn {
+        flex: 1 1 auto;
+      }
+
+      .filter-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: thin;
+      }
+
+      .dropzone {
+        margin: 12px;
+        padding: 32px 16px;
+      }
+
+      .preset-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbit-indicator {
+        margin-bottom: 10px;
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .mini-orbit::after,
+      .splash-ring::after {
+        animation: none !important;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Geometric Jali / Tile Pattern Accent -->
+  <svg class="jali-bg" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <pattern id="jaliTile" width="64" height="64" patternUnits="userSpaceOnUse">
+        <path d="M32 4 L60 32 L32 60 L4 32 Z" fill="none" stroke="currentColor" stroke-width="0.9" />
+        <rect x="18" y="18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="0.7" />
+        <circle cx="32" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="0.7" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#jaliTile)" />
+  </svg>
+
+  <!-- Splash / Watermark Entry Gate (auto-fades ~2.2s, Enter or button dismisses immediately) -->
+  <div id="splashScreen" class="splash-screen" role="dialog" aria-modal="true" aria-label="Welcome to VengeAudio">
+    <div class="splash-card">
+      <div class="splash-ring" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h2l2-6 4 12 3-9 2 6 2-3h3" />
+        </svg>
+      </div>
+      <h1 class="splash-title">VengeAudio</h1>
+      <p class="splash-sub">by EnderPearlPilot</p>
+      <span class="splash-meta">8D &middot; 16D &middot; Slowed Reverb &middot; WAV Studio</span>
+      <button id="enterStudioBtn" class="btn btn-primary splash-btn" type="button">Enter Studio</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var splash = document.getElementById("splashScreen");
+      var btn = document.getElementById("enterStudioBtn");
+      var done = false;
+      function closeSplash() {
+        if (done || !splash) return;
+        done = true;
+        splash.classList.add("hiding");
+        window.setTimeout(function () {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 320);
+      }
+      if (btn) btn.addEventListener("click", closeSplash);
+      window.addEventListener("keydown", function onKey(e) {
+        if (e.key === "Enter" && !done) {
+          closeSplash();
+          window.removeEventListener("keydown", onKey);
+        }
+      });
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(closeSplash, reduced ? 800 : 2200);
+      window.__dismissVengeSplash = closeSplash;
+    })();
+  </script>
+
+  <!-- Main Studio -->
+  <div id="appShell" class="app-shell">
+    <header class="studio-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h2l2-6 4 12 3-9 2 6 2-3h3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2 class="brand-name">VengeAudio</h2>
+          <span class="brand-sub">by EnderPearlPilot</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <select id="themeSelect" class="theme-select" aria-label="Choose color theme">
+          <option value="daylight-studio">Daylight Studio (White &amp; Green)</option>
+          <option value="lahore-midnight">Lahore Midnight</option>
+          <option value="truck-art-neon">Truck Art Neon</option>
+          <option value="multan-blue-pottery">Multan Blue Pottery</option>
+          <option value="northern-pine">Northern Pine</option>
+          <option value="karachi-dusk">Karachi Dusk</option>
+          <option value="coke-studio-stage">Coke Studio Stage</option>
+          <option value="classic-oled-dark">Classic OLED Dark</option>
+        </select>
+        <div id="uploadStatusPill" class="status-pill" aria-live="polite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span id="uploadStatusText">Ready for audio upload</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Upload & Player Hero Card -->
+    <section class="hero-card" aria-label="Audio upload and player">
+      <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.webm" hidden />
+
+      <!-- Dropzone State -->
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload an audio file">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <h3 class="dropzone-title">Drop your track here to start transforming</h3>
+        <p class="dropzone-copy">Everything runs privately inside your browser with Web Audio API DSP and lossless 16-bit PCM WAV export.</p>
+        <div class="dropzone-actions">
+          <button id="browseBtn" class="btn btn-primary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Choose Audio File</span>
+          </button>
+          <button id="demoTrackBtn" class="btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Try Built-In Synth Loop</span>
+          </button>
+        </div>
+        <span class="formats-note">Supports MP3 &middot; WAV &middot; FLAC &middot; OGG &middot; M4A &middot; AAC &middot; WEBM</span>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="errorBanner" class="error-banner" role="alert">
+        <span id="errorText"></span>
+        <button id="errorCloseBtn" class="error-close" type="button" aria-label="Dismiss error">Dismiss</button>
+      </div>
+
+      <!-- Loaded Player State -->
+      <div id="playerPanel" class="player-panel">
+        <div class="player-top">
+          <div class="track-meta-block">
+            <div id="orbitIndicator" class="orbit-indicator" aria-label="Spatial audio orbit visualizer">
+              <canvas id="orbitCanvas" class="orbit-canvas" width="136" height="136"></canvas>
+              <span id="orbitLabel" class="orbit-label">Stereo</span>
+            </div>
+            <div class="track-info">
+              <h3 id="trackTitle" class="track-title">No track loaded</h3>
+              <div id="trackSub" class="track-sub">
+                <span id="activePresetName">Sad Lo-Fi</span>
+                <span class="dot-sep" aria-hidden="true">&middot;</span>
+                <span id="activePresetSummary" class="tabular">0.88x &middot; Hall 46%</span>
+                <span id="modifiedBadge" class="modified-tag" hidden>&middot; Custom</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-top-actions">
+            <button id="changeFileBtn" class="btn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Replace Track</span>
+            </button>
+            <button id="exportWavBtn" class="btn btn-export" type="button">
+              <div id="exportProgressBar" class="btn-export-progress" aria-hidden="true"></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="exportWavLabel">Download WAV</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="exportProgressPanel" class="export-progress-panel" role="status" aria-live="polite">
+          <div class="export-progress-head">
+            <div class="export-stage-wrap">
+              <span id="exportStageLabel" class="export-stage-label">Decoding &amp; Gain Staging</span>
+              <span id="exportPctLabel" class="export-pct tabular">0%</span>
+            </div>
+            <button id="exportCancelBtn" class="btn" type="button" style="min-height:32px;padding:0 12px;font-size:0.78rem">Cancel</button>
+          </div>
+          <div class="export-track" aria-hidden="true">
+            <div id="exportTrackFill" class="export-track-fill"></div>
+          </div>
+          <div id="exportStagesRow" class="export-stages-row">
+            <span data-stage="0">1. Decoding &amp; Gain Staging</span>
+            <span data-stage="1">2. Rendering DSP &amp; Spatial</span>
+            <span data-stage="2">3. Encoding 16-bit WAV</span>
+            <span data-stage="3">4. Ready to Save</span>
+          </div>
+        </div>
+
+        <div id="waveformWrap" class="waveform-wrap" tabindex="0" role="slider" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+          <div id="waveformTooltip" class="waveform-tooltip">0:00</div>
+        </div>
+
+        <div class="transport-row">
+          <div class="transport-left">
+            <button id="playPauseBtn" class="btn btn-icon play-main" type="button" aria-label="Play or pause audio">
+              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </button>
+            <button id="loopBtn" class="btn btn-icon btn-toggle" type="button" aria-label="Toggle loop" aria-pressed="false" title="Loop playback">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+            </button>
+            <div class="time-readout tabular">
+              <strong id="currentTimeEl">0:00</strong> / <span id="durationTimeEl">0:00</span>
+            </div>
+          </div>
+
+          <div class="transport-right">
+            <div id="playerSpatialSeg" class="spatial-seg spatial-seg--player" role="group" aria-label="Spatial audio mode">
+              <button type="button" data-mode="off" class="active" aria-pressed="true">Off</button>
+              <button type="button" data-mode="8d" aria-pressed="false">8D</button>
+              <button type="button" data-mode="16d" aria-pressed="false">16D</button>
+            </div>
+            <button id="fineTuneToggleBtn" class="btn btn-toggle" type="button" aria-expanded="false" aria-controls="finetuneDrawer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="1" y1="14" x2="7" y2="14" />
+                <line x1="9" y1="8" x2="15" y2="8" />
+                <line x1="17" y1="16" x2="23" y2="16" />
+              </svg>
+              <span>Fine-Tune</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Fine-Tune Drawer -->
+      <div id="finetuneDrawer" class="finetune-drawer" aria-hidden="true">
+        <div class="finetune-inner">
+          <div class="finetune-head">
+            <div>
+              <h4 class="finetune-title">Fine-Tune Overrides</h4>
+              <span class="finetune-subtitle">Adjust live DSP parameters or reset back to the selected preset.</span>
+            </div>
+            <button id="resetTuneBtn" class="btn" type="button">Reset</button>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label class="slider-label" for="sliderSpeed">Speed / Slowed</label>
+                <span id="valSpeed" class="slider-value tabular">1.00x</span>
+              </div>
+              <input id="sliderSpeed" type="range" min="0.50" max="1.75" step="0.01" value="1.00" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label class="slider-label" for="sliderReverb">Reverb Mix</label>
+                <span id="valReverb" class="slider-value tabular">0%</span>
+              </div>
+              <input id="sliderReverb" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label class="slider-label" for="sliderBass">Bass Boost</label>
+                <span id="valBass" class="slider-value tabular">0.0 dB</span>
+              </div>
+              <input id="sliderBass" type="range" min="-6" max="16" step="0.5" value="0" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label class="slider-label" for="sliderSpin">8D / 16D Spin Speed</label>
+                <span id="valSpin" class="slider-value tabular">0.00 Hz</span>
+              </div>
+              <input id="sliderSpin" type="range" min="0" max="1.50" step="0.02" value="0" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label class="slider-label" for="sliderRain">Rain Ambience</label>
+                <span id="valRain" class="slider-value tabular">0%</span>
+              </div>
+              <input id="sliderRain" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label class="slider-label" for="sliderVinyl">Vinyl Crackle</label>
+                <span id="valVinyl" class="slider-value tabular">0%</span>
+              </div>
+              <input id="sliderVinyl" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Preset Browser -->
+    <section class="browser-section" aria-label="Preset library">
+      <div class="browser-toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search 240+ moods, cities, 8D, slowed, voice..." aria-label="Search presets" autocomplete="off" />
+          <button id="searchClearBtn" class="search-clear" type="button" aria-label="Clear search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <span id="presetCount" class="preset-count tabular">246 presets</span>
+          <button id="randomMoodBtn" class="btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+            <span>Random Mood</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="filterChips" class="filter-chips" role="tablist" aria-label="Preset categories"></div>
+      <div id="presetGrid" class="preset-grid" aria-live="polite"></div>
+    </section>
+
+    <footer class="studio-footer">
+      <div class="watermark-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h2l2-6 4 12 3-9 2 6 2-3h3" />
+        </svg>
+        <span>VengeAudio &middot; EnderPearlPilot</span>
+      </div>
+      <div class="shortcuts-hint">
+        <span><kbd>Space</kbd> Play/Pause</span>
+        <span><kbd>/</kbd> Search</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ============================================================
+         1. DETERMINISTIC PRNG & HELPERS
+         ============================================================ */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const round2 = (v) => Math.round(v * 100) / 100;
+      const round1 = (v) => Math.round(v * 10) / 10;
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const s = Math.floor(sec);
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return m + ":" + String(rem).padStart(2, "0");
+      }
+
+      function slugify(str) {
+        return String(str || "audio")
+          .replace(/\.[^.]+$/, "")
+          .trim()
+          .replace(/[^a-zA-Z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 48) || "track";
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ============================================================
+         2. 246 DISTINCT PRESET GENERATOR (ZERO DUPLICATE DSP)
+         ============================================================ */
+      const CATEGORIES = [
+        "All",
+        "Favorites",
+        "Pakistani / Desi",
+        "8D & 16D Spatial",
+        "Slowed & Reverb",
+        "Sped Up & Nightcore",
+        "CapCut Voice",
+        "Lo-Fi & Vinyl",
+        "Phonk & Bass",
+        "Echo & Ambient"
+      ];
+
+      function normalizeDsp(raw) {
+        return {
+          speed: round2(clamp(raw.speed ?? 1.0, 0.50, 1.75)),
+          reverbMix: Math.round(clamp(raw.reverbMix ?? 0, 0, 100)),
+          reverbTime: round2(clamp(raw.reverbTime ?? 2.2, 0.35, 6.5)),
+          reverbDamp: Math.round(clamp(raw.reverbDamp ?? 4500, 900, 14000)),
+          reverbType: raw.reverbType || "hall",
+          bassGain: round1(clamp(raw.bassGain ?? 0, -6, 16)),
+          midGain: round1(clamp(raw.midGain ?? 0, -10, 12)),
+          midFreq: Math.round(clamp(raw.midFreq ?? 1200, 320, 4200)),
+          trebleGain: round1(clamp(raw.trebleGain ?? 0, -12, 12)),
+          hpFreq: Math.round(clamp(raw.hpFreq ?? 25, 20, 1200)),
+          lpFreq: Math.round(clamp(raw.lpFreq ?? 19500, 1100, 20000)),
+          drive: round2(clamp(raw.drive ?? 0, 0, 0.65)),
+          delayTime: round2(clamp(raw.delayTime ?? 0.24, 0.04, 0.85)),
+          delayFeedback: round2(clamp(raw.delayFeedback ?? 0.28, 0, 0.62)),
+          delayMix: Math.round(clamp(raw.delayMix ?? 0, 0, 75)),
+          spatialMode: raw.spatialMode || "off", // suggested hint only; manual toggle always defaults OFF
+          spinSpeed: round2(clamp(raw.spinSpeed ?? 0, 0, 1.5)),
+          spatialDepth: round2(clamp(raw.spatialDepth ?? 0.9, 0.2, 1.0)),
+          rainVol: Math.round(clamp(raw.rainVol ?? 0, 0, 100)),
+          vinylVol: Math.round(clamp(raw.vinylVol ?? 0, 0, 100)),
+          compThreshold: Math.round(clamp(raw.compThreshold ?? -16, -34, -4)),
+          compRatio: round1(clamp(raw.compRatio ?? 2.5, 1.2, 12)),
+          combDelay: round2(clamp(raw.combDelay ?? 0, 0, 0.032)),
+          combFeedback: round2(clamp(raw.combFeedback ?? 0, 0, 0.68)),
+          combMix: round2(clamp(raw.combMix ?? 0, 0, 0.72)),
+          outputGain: round2(clamp(raw.outputGain ?? 0.90, 0.65, 0.92))
+        };
+      }
+
+      function signatureOf(d) {
+        return [
+          d.speed, d.reverbMix, d.reverbTime, d.reverbDamp, d.reverbType,
+          d.bassGain, d.midGain, d.trebleGain, d.hpFreq, d.lpFreq, d.drive,
+          d.delayTime, d.delayFeedback, d.delayMix, d.spatialMode, d.spinSpeed,
+          d.rainVol, d.vinylVol, d.combDelay, d.combMix
+        ].join("|");
+      }
+
+      function buildPresets() {
+        const list = [];
+        const seen = new Set();
+        const rng = mulberry32(20261226);
+
+        function addPreset(id, name, category, desc, dspRaw) {
+          let dsp = normalizeDsp(dspRaw);
+          let attempts = 0;
+          while (seen.has(signatureOf(dsp)) && attempts < 12) {
+            attempts++;
+            dsp = normalizeDsp({
+              ...dsp,
+              reverbMix: clamp(dsp.reverbMix + (attempts % 2 ? 2 : -1), 0, 100),
+              reverbTime: clamp(dsp.reverbTime + 0.13 * attempts, 0.35, 6.5),
+              lpFreq: clamp(dsp.lpFreq - 210 * attempts, 1200, 20000),
+              bassGain: clamp(dsp.bassGain + 0.5 * (attempts % 3 === 0 ? 1 : -1), -6, 16)
+            });
+          }
+          seen.add(signatureOf(dsp));
+          list.push({ id, name, category, desc, dsp });
+        }
+
+        // ---- A. Pakistani / Desi YouTube Vibes (40 presets) ----
+        const desiAnchors = [
+          ["Sad Lo-Fi", "Soft slowed warmth with mellow room reverb and gentle tape hiss.", { speed: 0.88, reverbMix: 46, reverbTime: 3.1, reverbDamp: 3600, reverbType: "hall", bassGain: 3.5, trebleGain: -3.5, lpFreq: 8600, vinylVol: 18, drive: 0.14 }],
+          ["Heartbreak Slowed", "Deep late-night slowed tail crafted for emotional vocals.", { speed: 0.81, reverbMix: 62, reverbTime: 4.4, reverbDamp: 2800, reverbType: "cathedral", bassGain: 4.5, midGain: -1.5, trebleGain: -4.0, lpFreq: 7200, drive: 0.1 }],
+          ["Late Night Drive", "Cruising bass boost, wide stereo shimmer, and clean dash warmth.", { speed: 0.92, reverbMix: 34, reverbTime: 2.6, reverbDamp: 5200, reverbType: "plate", bassGain: 7.0, trebleGain: 1.5, spatialMode: "8d", spinSpeed: 0.08, spatialDepth: 0.55, compThreshold: -20, compRatio: 4.0 }],
+          ["Rainy Lahore", "Warm slowed melodies wrapped in monsoon rain and courtyard reverb.", { speed: 0.86, reverbMix: 52, reverbTime: 3.4, reverbDamp: 3400, reverbType: "hall", bassGain: 3.0, trebleGain: -2.5, lpFreq: 9400, rainVol: 36, vinylVol: 8 }],
+          ["Karachi Midnight", "Coastal humidity air, punchy low-end, and smooth glowing echo.", { speed: 0.89, reverbMix: 42, reverbTime: 2.9, reverbDamp: 4800, reverbType: "plate", bassGain: 6.0, delayTime: 0.34, delayFeedback: 0.28, delayMix: 16, rainVol: 12 }],
+          ["Coke Studio Hall", "Live broadcast studio sheen, rich mids, and silky concert ambience.", { speed: 1.0, reverbMix: 32, reverbTime: 2.4, reverbDamp: 6800, reverbType: "hall", bassGain: 2.0, midGain: 2.2, midFreq: 1650, trebleGain: 2.0, compThreshold: -18, compRatio: 3.2 }],
+          ["Live Mehfil", "Intimate warm hall reflection with natural tabla and vocal presence.", { speed: 0.99, reverbMix: 40, reverbTime: 2.2, reverbDamp: 4600, reverbType: "room", bassGain: 2.5, midGain: 2.8, midFreq: 1100, trebleGain: -0.5, drive: 0.08 }],
+          ["Qawwali Ambience", "Expansive dargah courtyard echo lifting harmonies skyward.", { speed: 0.97, reverbMix: 58, reverbTime: 4.8, reverbDamp: 4100, reverbType: "cathedral", bassGain: 3.0, midGain: 2.0, midFreq: 1900, delayTime: 0.42, delayFeedback: 0.32, delayMix: 18 }],
+          ["Ghazal Vintage", "Classic analog cassette warmth with soft crackle and velvety highs.", { speed: 0.96, reverbMix: 28, reverbTime: 1.9, reverbDamp: 2900, reverbType: "room", bassGain: 1.5, midGain: 1.8, trebleGain: -4.5, hpFreq: 95, lpFreq: 7600, drive: 0.22, vinylVol: 28 }],
+          ["Acoustic Warmth", "Natural wooden glow with balanced lows and delicate room air.", { speed: 1.0, reverbMix: 22, reverbTime: 1.7, reverbDamp: 6200, reverbType: "room", bassGain: 1.0, midGain: 1.2, trebleGain: 1.0, drive: 0.06 }]
+        ];
+        desiAnchors.forEach((a, i) => addPreset(`desi-${i}`, a[0], "Pakistani / Desi", a[1], a[2]));
+
+        const desiPlaces = [
+          "Islamabad Dusk", "Murree Fog", "Old Anarkali", "Monsoon Veranda", "Highway M-2 Cruise",
+          "Badshahi Echo", "Rooftop Chai", "Clifton Breeze", "Peshawar Qissa", "Margalla Trail",
+          "Rawal Lake Night", "Faisal Mosque Hall", "Multan Twilight", "Naran Valley", "Hunza Stars",
+          "Quetta Chai Tape", "Canal Road Rain", "Sea View Slowed", "Shalimar Garden", "PTV Cassette 98",
+          "Sufi Shrine Glow", "Sitar Shimmer", "Harmonium Room", "Evening Azan Mist", "Midnight Rickshaw",
+          "Baithak Session", "Dholki Courtyard", "Balcony Drizzle", "Desi Heartbreak II", "Golden Hour Drive"
+        ];
+        desiPlaces.forEach((name, i) => {
+          const isRain = /Rain|Monsoon|Fog|Drizzle|Mist|Sea View|Canal/.test(name);
+          const isVinyl = /Tape|Cassette|Anarkali|PTV|Chai|Baithak/.test(name);
+          const isSpatial = /Drive|Cruise|Stars|Highway|Breeze|Garden/.test(name);
+          addPreset(`desi-x-${i}`, name, "Pakistani / Desi", "Desi mood blend shaped with tailored EQ, ambience, and room depth.", {
+            speed: round2(0.76 + (i % 9) * 0.032),
+            reverbMix: 26 + (i * 7) % 44,
+            reverbTime: round2(1.8 + (i % 6) * 0.55),
+            reverbDamp: 2600 + (i % 7) * 650,
+            reverbType: ["hall", "plate", "room", "cathedral"][i % 4],
+            bassGain: round1(1.5 + (i % 7) * 1.1),
+            midGain: round1(-1.5 + (i % 6) * 0.85),
+            midFreq: 950 + (i % 5) * 280,
+            trebleGain: round1(-4.0 + (i % 8) * 0.9),
+            hpFreq: 30 + (i % 4) * 18,
+            lpFreq: 6800 + (i % 8) * 1350,
+            drive: round2(0.04 + (i % 5) * 0.05),
+            delayTime: round2(0.2 + (i % 5) * 0.08),
+            delayFeedback: round2(0.2 + (i % 4) * 0.08),
+            delayMix: i % 3 === 0 ? 12 + (i % 4) * 5 : 0,
+            spatialMode: isSpatial ? (i % 2 === 0 ? "8d" : "16d") : "off",
+            spinSpeed: isSpatial ? round2(0.07 + (i % 4) * 0.04) : 0,
+            spatialDepth: 0.65,
+            rainVol: isRain ? 20 + (i % 5) * 10 : (i % 6 === 0 ? 12 : 0),
+            vinylVol: isVinyl ? 18 + (i % 4) * 9 : 0
+          });
+        });
+
+        // ---- B. 8D & 16D Real-Time Spatial (36 presets) ----
+        const spatialAnchors = [
+          ["Smooth Left-Right 8D Pan", "Gentle hypnotic 8D sweep gliding smoothly across headphones.", { spatialMode: "8d", spinSpeed: 0.14, spatialDepth: 0.96, reverbMix: 34, reverbTime: 2.6, reverbType: "hall", bassGain: 2.5 }],
+          ["Circular 360° 16D Orbit", "Full-head 16D azimuth orbit with rear air absorption and space.", { spatialMode: "16d", spinSpeed: 0.16, spatialDepth: 1.0, reverbMix: 44, reverbTime: 3.3, reverbType: "hall", bassGain: 3.0 }],
+          ["Slow Dreamy Orbit", "Ultra-calm slowed 16D orbit built for late-night headphone drift.", { speed: 0.86, spatialMode: "16d", spinSpeed: 0.08, spatialDepth: 0.92, reverbMix: 58, reverbTime: 4.3, reverbType: "cathedral", trebleGain: -2.0 }],
+          ["Fast Club Spin", "Energetic dance-floor 8D swirl with punchy bass and bright air.", { speed: 1.04, spatialMode: "8d", spinSpeed: 0.48, spatialDepth: 1.0, reverbMix: 24, reverbTime: 1.6, reverbType: "plate", bassGain: 6.5, trebleGain: 2.5, compThreshold: -22, compRatio: 4.5 }],
+          ["Deep Hall 16D", "Cavernous 16D stadium acoustics rotating softly behind your ears.", { speed: 0.91, spatialMode: "16d", spinSpeed: 0.12, spatialDepth: 1.0, reverbMix: 66, reverbTime: 5.0, reverbDamp: 3500, reverbType: "cathedral", bassGain: 4.0 }]
+        ];
+        spatialAnchors.forEach((a, i) => addPreset(`sp-${i}`, a[0], "8D & 16D Spatial", a[1], a[2]));
+
+        const spatialNames = [
+          "Headphone Float 8D", "Cosmic Halo 16D", "Silk Pendulum 8D", "Zero-G Ring 16D", "Velvet Arena 8D",
+          "Night Train 16D", "Echo Compass 8D", "Prism Sphere 16D", "Midnight Sway 8D", "Orbital Drift 16D",
+          "Crystal Dome 8D", "Submarine Ring 16D", "Pulse Carousel 8D", "Lunar Eclipse 16D", "Neon Tunnel 8D",
+          "Aurora Arc 16D", "Bass Halo 8D", "Rainy Orbit 16D", "Hypnotic Wave 8D", "Cathedral Spin 16D",
+          "Starfield Loop 8D", "Vortex Slowed 16D", "Concert Wing 8D", "Infinity Loop 16D", "Stereo Glide 8D",
+          "Deep Sea 16D", "Electric Swing 8D", "Cloud Chamber 16D", "Sunset Cruise 8D", "Afterhours 16D",
+          "Hyper Orbit 16D"
+        ];
+        spatialNames.forEach((name, i) => {
+          const is16d = name.includes("16D");
+          addPreset(`sp-x-${i}`, name, "8D & 16D Spatial", is16d ? "360° circular orbit with dynamic rear damping and reverb bloom." : "Smooth stereo headphone panning tuned with spatial room depth.", {
+            speed: /Slowed|Lunar|Cloud|Rainy|Deep Sea|Afterhours/.test(name) ? round2(0.78 + (i % 5) * 0.03) : /Hyper|Pulse|Electric/.test(name) ? round2(1.06 + (i % 4) * 0.05) : round2(0.94 + (i % 5) * 0.025),
+            spatialMode: is16d ? "16d" : "8d",
+            spinSpeed: round2(0.06 + ((i * 7) % 19) * 0.05),
+            spatialDepth: round2(0.72 + (i % 4) * 0.09),
+            reverbMix: 22 + (i * 9) % 48,
+            reverbTime: round2(1.7 + (i % 7) * 0.55),
+            reverbDamp: 2800 + (i % 6) * 1100,
+            reverbType: ["hall", "cathedral", "plate", "shimmer"][i % 4],
+            bassGain: round1((i % 7) * 1.2),
+            trebleGain: round1(-2.5 + (i % 6) * 1.0),
+            delayMix: i % 4 === 0 ? 14 + (i % 3) * 6 : 0,
+            delayTime: round2(0.22 + (i % 4) * 0.09),
+            rainVol: /Rainy|Cloud/.test(name) ? 28 : 0
+          });
+        });
+
+        // ---- C. Slowed & Reverb (36 presets) ----
+        const slowedAnchors = [
+          ["Super Slowed", "Heavy hypnotic 0.68x drop wrapped in cavernous dark reverb.", { speed: 0.68, reverbMix: 64, reverbTime: 4.8, reverbDamp: 2400, reverbType: "cathedral", bassGain: 5.5, lpFreq: 6800 }],
+          ["Classic 0.85x", "The iconic YouTube slowed and reverb balance with silky tails.", { speed: 0.85, reverbMix: 46, reverbTime: 3.2, reverbDamp: 4200, reverbType: "hall", bassGain: 3.0, trebleGain: -1.5 }],
+          ["Ethereal Hall", "Bright angelic wash lifting harmonies into open space.", { speed: 0.82, reverbMix: 68, reverbTime: 5.4, reverbDamp: 7200, reverbType: "shimmer", bassGain: 1.5, trebleGain: 2.5 }],
+          ["Dark Cathedral", "Gothic stone vault reflections with brooding low-mid weight.", { speed: 0.78, reverbMix: 72, reverbTime: 5.9, reverbDamp: 1900, reverbType: "cathedral", bassGain: 6.0, trebleGain: -5.0, lpFreq: 5600 }],
+          ["Soft Dreamy", "Pillow-soft highs and gentle stereo haze for quiet nights.", { speed: 0.87, reverbMix: 50, reverbTime: 3.6, reverbDamp: 3100, reverbType: "plate", bassGain: 2.0, trebleGain: -3.5, lpFreq: 8400, drive: 0.08 }]
+        ];
+        slowedAnchors.forEach((a, i) => addPreset(`sl-${i}`, a[0], "Slowed & Reverb", a[1], a[2]));
+
+        const slowedAdj = ["Velvet", "Midnight", "Glass", "Amber", "Frozen", "Nocturne", "Cloud", "Silver", "Hollow", "Mist", "Obsidian", "Satin", "Distant", "Twilight", "Faded", "Echoed", "Silk", "Ghost", "Astral", "Dusk", "Deep", "Pure", "Calm", "Quiet", "Warm", "Lush", "Cold", "Moody", "Heavy", "Floating", "Hazy"];
+        slowedAdj.forEach((adj, i) => {
+          const suffix = ["Slowed", "Hall", "Reverb", "Dream", "Drift", "Vault"][i % 6];
+          addPreset(`sl-x-${i}`, `${adj} ${suffix}`, "Slowed & Reverb", "Tuned pitch-down tempo paired with custom procedural reverb decay.", {
+            speed: round2(0.58 + (i % 14) * 0.026),
+            reverbMix: 34 + (i * 5) % 48,
+            reverbTime: round2(2.3 + (i % 8) * 0.52),
+            reverbDamp: 1900 + (i % 9) * 850,
+            reverbType: ["hall", "cathedral", "plate", "shimmer"][i % 4],
+            bassGain: round1(0.5 + (i % 8) * 0.9),
+            midGain: round1(-2.0 + (i % 5) * 0.8),
+            trebleGain: round1(-4.5 + (i % 7) * 1.15),
+            lpFreq: 5400 + (i % 9) * 1350,
+            rainVol: i % 7 === 0 ? 18 + (i % 3) * 8 : 0,
+            vinylVol: i % 9 === 0 ? 16 : 0,
+            delayMix: i % 5 === 0 ? 14 : 0,
+            delayTime: round2(0.28 + (i % 4) * 0.07)
+          });
+        });
+
+        // ---- D. Sped Up & Nightcore (28 presets) ----
+        const spedAnchors = [
+          ["TikTok Speed", "Snappy 1.18x social-edit pace with bright crisp vocals.", { speed: 1.18, reverbMix: 14, reverbTime: 1.1, reverbType: "plate", bassGain: 2.0, trebleGain: 2.5, compThreshold: -20, compRatio: 4.0 }],
+          ["Hyperpop", "Punchy high-energy rush with sparkle highs and tight grit.", { speed: 1.28, reverbMix: 16, reverbTime: 1.2, reverbType: "plate", bassGain: 4.5, trebleGain: 4.5, drive: 0.24, compThreshold: -24, compRatio: 6.0 }],
+          ["Bright Nightcore", "Classic sparkling 1.35x pitch-lift with airy chorus space.", { speed: 1.35, reverbMix: 22, reverbTime: 1.7, reverbDamp: 9200, reverbType: "shimmer", bassGain: 1.0, trebleGain: 4.0, hpFreq: 55 }]
+        ];
+        spedAnchors.forEach((a, i) => addPreset(`spu-${i}`, a[0], "Sped Up & Nightcore", a[1], a[2]));
+
+        const spedNames = [
+          "1.10x Groove Lift", "1.12x Clean Edit", "1.15x Reel Bounce", "1.20x Crisp Boost", "1.22x Pop Rush",
+          "1.25x Nightcore Lite", "1.30x Arcade Glow", "1.32x Pink Horizon", "1.38x Starlight", "1.42x Sugar Rush",
+          "1.46x Turbo Edit", "1.50x Anime Opening", "1.55x Ultra Core", "Festival Speed", "Neon Sprint",
+          "Rooftop Speed", "Drive Fast 1.16x", "Glossy Vocal 1.24x", "Electric Bounce", "Shimmer Speed",
+          "Club Edit 1.19x", "Retro Speed 1.26x", "Bass Speed 1.21x", "8D Speed 1.17x", "16D Nightcore"
+        ];
+        spedNames.forEach((name, i) => {
+          const match = name.match(/1\.\d+x/);
+          const spd = match ? parseFloat(match[0]) : round2(1.10 + (i % 11) * 0.04);
+          addPreset(`spu-x-${i}`, name, "Sped Up & Nightcore", "Upbeat tempo acceleration with crisp EQ and energetic compression.", {
+            speed: spd,
+            reverbMix: 8 + (i % 5) * 6,
+            reverbTime: round2(0.9 + (i % 5) * 0.35),
+            reverbDamp: 6800 + (i % 5) * 1200,
+            reverbType: i % 2 === 0 ? "plate" : "shimmer",
+            bassGain: round1(0.5 + (i % 6) * 1.1),
+            trebleGain: round1(1.5 + (i % 5) * 0.9),
+            drive: i % 3 === 0 ? round2(0.08 + (i % 4) * 0.05) : 0,
+            hpFreq: 35 + (i % 4) * 20,
+            compThreshold: -22 + (i % 4) * 2,
+            compRatio: round1(3.0 + (i % 4) * 0.9),
+            spatialMode: name.includes("8D") ? "8d" : name.includes("16D") ? "16d" : "off",
+            spinSpeed: name.includes("D") ? 0.28 : 0
+          });
+        });
+
+        // ---- E. CapCut-Style Voice Moods (34 presets) ----
+        const voiceAnchors = [
+          ["Radio", "Band-limited AM broadcast snap with gentle tube grit.", { hpFreq: 380, lpFreq: 3600, midGain: 5.5, midFreq: 1650, bassGain: -5.0, trebleGain: -4.0, drive: 0.28, compThreshold: -26, compRatio: 7.5, reverbMix: 8, reverbTime: 0.6 }],
+          ["Old Telephone", "Classic narrow handset filter with vintage line crackle.", { hpFreq: 520, lpFreq: 2650, midGain: 6.5, midFreq: 1450, bassGain: -6.0, trebleGain: -6.0, drive: 0.32, vinylVol: 14, compThreshold: -28, compRatio: 8.5, reverbMix: 4 }],
+          ["Megaphone", "Punchy street bullhorn bite with loud upper-mid projection.", { hpFreq: 680, lpFreq: 3800, midGain: 8.5, midFreq: 2200, bassGain: -6.0, drive: 0.56, delayTime: 0.16, delayFeedback: 0.18, delayMix: 14, compThreshold: -28, compRatio: 9.0 }],
+          ["Deep Podcast", "Broadcast baritone weight, silky clarity, and tight leveling.", { speed: 0.96, hpFreq: 45, lpFreq: 14500, bassGain: 5.5, midGain: 2.2, midFreq: 2600, trebleGain: 2.5, reverbMix: 10, reverbTime: 0.8, reverbType: "room", compThreshold: -22, compRatio: 5.0 }],
+          ["Chipmunk / Bright", "Playful pitched-up helium bounce with clean brightness.", { speed: 1.48, hpFreq: 140, trebleGain: 4.5, midGain: 2.0, midFreq: 2400, bassGain: -3.5, reverbMix: 12, reverbTime: 0.9 }],
+          ["Robot / Comb", "Metallic sci-fi comb resonance layered over clean voice.", { combDelay: 0.011, combFeedback: 0.72, combMix: 0.58, hpFreq: 140, lpFreq: 9800, midGain: 3.0, drive: 0.16, reverbMix: 16, reverbTime: 1.1 }],
+          ["Warm Studio", "Polished condenser booth warmth with smooth analog rounding.", { hpFreq: 55, bassGain: 2.2, midGain: 1.8, midFreq: 1900, trebleGain: 2.2, drive: 0.11, reverbMix: 18, reverbTime: 1.3, reverbType: "room", compThreshold: -19, compRatio: 3.5 }],
+          ["Crisp Vocal", "Airy modern pop presence that cuts forward in the mix.", { hpFreq: 95, bassGain: -1.5, midGain: 3.2, midFreq: 3100, trebleGain: 5.0, reverbMix: 20, reverbTime: 1.6, reverbType: "plate", compThreshold: -20, compRatio: 4.2 }],
+          ["Underwater", "Deep submerged low-pass sweep with bubbling cavern echo.", { lpFreq: 1120, hpFreq: 40, bassGain: 6.5, trebleGain: -11.0, reverbMix: 56, reverbTime: 3.8, reverbDamp: 1100, reverbType: "cathedral", delayTime: 0.32, delayFeedback: 0.34, delayMix: 22, spatialMode: "8d", spinSpeed: 0.09 }],
+          ["Dreamcore", "Liminal detuned comb haze, distant hall wash, and soft hiss.", { speed: 0.89, combDelay: 0.022, combFeedback: 0.42, combMix: 0.28, reverbMix: 66, reverbTime: 4.9, reverbDamp: 3000, reverbType: "shimmer", lpFreq: 7600, vinylVol: 14 }]
+        ];
+        voiceAnchors.forEach((a, i) => addPreset(`vc-${i}`, a[0], "CapCut Voice", a[1], a[2]));
+
+        const voiceMore = [
+          "Walkie-Talkie", "Intercom Hall", "Vintage Announcer", "Whisper Booth", "Stadium Mic",
+          "Cyborg Voice", "Alien Echo", "Vinyl Singer", "Bedroom Demo", "Giant Titan",
+          "Tiny Toy", "Subsea Trench", "Cave Diver", "Cassette Call", "PA Airport",
+          "FM Late Show", "Golden Mic", "Metal Pipe", "Ghost Choir", "Shimmer Voice",
+          "Classroom Mic", "Subway Speaker", "Arcade Announcer", "Astronaut Helmet"
+        ];
+        voiceMore.forEach((name, i) => {
+          const isLow = /Giant|Titan|Subsea|Trench|Cave/.test(name);
+          const isTinny = /Walkie|Intercom|PA|Subway|Cassette|Toy|Arcade|Helmet/.test(name);
+          const isComb = /Cyborg|Metal|Alien|Ghost|Astronaut/.test(name);
+          addPreset(`vc-x-${i}`, name, "CapCut Voice", "Creative character EQ, filtering, and ambience inspired by voice editors.", {
+            speed: isLow ? round2(0.74 + (i % 3) * 0.06) : /Tiny|Toy/.test(name) ? 1.42 : 1.0,
+            hpFreq: isTinny ? 360 + (i % 5) * 90 : isLow ? 35 : 85 + (i % 4) * 25,
+            lpFreq: isTinny ? 2400 + (i % 6) * 420 : /Subsea|Trench|Whisper/.test(name) ? 1500 + (i % 3) * 450 : 12000 + (i % 4) * 1800,
+            bassGain: isTinny ? -4.5 : isLow ? 6.5 : round1(-1 + (i % 5) * 1.2),
+            midGain: isTinny ? 5.5 + (i % 3) : round1(1.0 + (i % 5) * 0.9),
+            midFreq: 1200 + (i % 6) * 360,
+            trebleGain: isTinny ? -3.5 : round1(-2.0 + (i % 6) * 1.1),
+            drive: isTinny ? round2(0.22 + (i % 4) * 0.09) : round2(0.06 + (i % 3) * 0.05),
+            combDelay: isComb ? round2(0.008 + (i % 5) * 0.004) : 0,
+            combFeedback: isComb ? round2(0.5 + (i % 4) * 0.08) : 0,
+            combMix: isComb ? round2(0.35 + (i % 3) * 0.14) : 0,
+            reverbMix: /Stadium|Cave|Ghost|Shimmer|PA|Subway|Airport/.test(name) ? 46 + (i % 4) * 9 : 14 + (i % 4) * 6,
+            reverbTime: /Stadium|Cave|Ghost|Hall/.test(name) ? round2(3.0 + (i % 4) * 0.65) : round2(0.9 + (i % 4) * 0.3),
+            reverbType: i % 2 === 0 ? "hall" : "room",
+            vinylVol: /Vinyl|Cassette|Vintage|FM/.test(name) ? 20 + (i % 3) * 8 : 0,
+            compThreshold: -24,
+            compRatio: 5.5
+          });
+        });
+
+        // ---- F. Lo-Fi & Vinyl (24 presets) ----
+        const lofiNames = [
+          "Dusty Crackle", "Late Study Tape", "Rainy Window Lo-Fi", "Warm Cassette", "VHS Warble",
+          "Midnight Coffee", "Turntable 33", "Analog Desk", "Cozy Fireplace", "Sleepless Rain",
+          "Faded Polaroid", "Vinyl Bookstore", "Bedroom Beats", "Amber Lamp", "Soft Static",
+          "Old Jukebox", "Morning Drizzle", "Library Quiet", "Golden Vinyl", "Foggy Balcony",
+          "Nostalgia Reel", "Sunday Morning", "Crackling Jazz", "Deep Study Haze"
+        ];
+        lofiNames.forEach((name, i) => {
+          const heavyRain = /Rain|Drizzle|Fog|Sleepless|Window/.test(name);
+          addPreset(`lf-${i}`, name, "Lo-Fi & Vinyl", "Taped warmth, soft treble roll-off, and cozy procedural crackle.", {
+            speed: round2(0.84 + (i % 7) * 0.025),
+            hpFreq: 60 + (i % 4) * 28,
+            lpFreq: 3800 + (i % 8) * 720,
+            bassGain: round1(2.0 + (i % 6) * 0.9),
+            midGain: round1(-0.5 + (i % 4) * 0.8),
+            trebleGain: round1(-6.0 + (i % 6) * 0.9),
+            drive: round2(0.14 + (i % 5) * 0.06),
+            reverbMix: 20 + (i % 6) * 7,
+            reverbTime: round2(1.4 + (i % 5) * 0.45),
+            reverbDamp: 2400 + (i % 5) * 420,
+            reverbType: i % 2 === 0 ? "room" : "hall",
+            vinylVol: 20 + (i % 6) * 10,
+            rainVol: heavyRain ? 34 + (i % 4) * 10 : (i % 3 === 0 ? 14 : 0),
+            compThreshold: -20,
+            compRatio: 3.4
+          });
+        });
+
+        // ---- G. Phonk & Bass (24 presets) ----
+        const phonkNames = [
+          "Drift Phonk", "Sub Earthquake", "Car Audio 12\"", "Memphis Grit", "Distorted 808",
+          "Club Limiter", "Night Runner", "Bass Boost Extreme", "Gym Pump", "Street Sub",
+          "Turbo Trunk", "Heavy Rumble", "Shadow Phonk", "Phonk Slowed", "808 Slap",
+          "Subwoofer Test", "Midnight Highway", "Deep Kick", "Grit Tape", "Warehouse Bass",
+          "Overdrive Low", "Punchy Car", "Dark Drift", "Mega Sub 16D"
+        ];
+        phonkNames.forEach((name, i) => {
+          addPreset(`ph-${i}`, name, "Phonk & Bass", "Focused low-shelf slam, harmonic drive, and tight loud compression.", {
+            speed: /Slowed|Deep|Shadow|Dark/.test(name) ? round2(0.84 + (i % 4) * 0.03) : round2(0.98 + (i % 5) * 0.025),
+            bassGain: round1(7.5 + (i % 9) * 1.0),
+            midGain: round1(-2.0 + (i % 4) * 1.0),
+            trebleGain: round1(0.5 + (i % 5) * 0.8),
+            lpFreq: 9800 + (i % 6) * 1600,
+            drive: round2(0.22 + (i % 6) * 0.11),
+            reverbMix: 12 + (i % 5) * 6,
+            reverbTime: round2(1.0 + (i % 4) * 0.45),
+            reverbType: i % 2 === 0 ? "plate" : "room",
+            compThreshold: -28 + (i % 4) * 2,
+            compRatio: round1(5.5 + (i % 5) * 1.1),
+            spatialMode: name.includes("16D") ? "16d" : "off",
+            spinSpeed: name.includes("16D") ? 0.2 : 0,
+            vinylVol: /Memphis|Grit|Tape/.test(name) ? 20 : 0,
+            outputGain: 0.82
+          });
+        });
+
+        // ---- H. Echo & Ambient (24 presets) ----
+        const ambientNames = [
+          "Sun Slapback", "Dub Tape Delay", "Canyon Repeat", "Shimmer Pad", "Outer Space Drift",
+          "Astral Mist", "Ping Echo", "Infinite Trail", "Mountain Valley", "Deep Cavern",
+          "Solaris Bloom", "Crystal Echo", "Horizon Float", "Desert Wind", "Temple Bells",
+          "Velvet Repeat", "Echo Chamber", "Nebula Tail", "Rainy Canyon", "Slow Feedback",
+          "Starlight Delay", "Glass Delay", "Oceanic Wash", "Horizon 16D"
+        ];
+        ambientNames.forEach((name, i) => {
+          const isSlap = /Sun|Slap/.test(name);
+          addPreset(`am-${i}`, name, "Echo & Ambient", "Lush delay feedback loops and wide atmospheric stereo decay.", {
+            speed: /Drift|Mist|Outer|Astral|Nebula|Oceanic|Slow/.test(name) ? round2(0.80 + (i % 5) * 0.03) : round2(0.95 + (i % 4) * 0.025),
+            delayTime: isSlap ? 0.11 : round2(0.24 + (i % 8) * 0.07),
+            delayFeedback: isSlap ? 0.18 : round2(0.32 + (i % 6) * 0.065),
+            delayMix: 26 + (i % 6) * 7,
+            reverbMix: 34 + (i % 7) * 8,
+            reverbTime: round2(2.6 + (i % 7) * 0.58),
+            reverbDamp: 2600 + (i % 7) * 950,
+            reverbType: i % 3 === 0 ? "shimmer" : (i % 3 === 1 ? "cathedral" : "hall"),
+            bassGain: round1(0.5 + (i % 5) * 0.8),
+            trebleGain: round1(-1.5 + (i % 6) * 0.8),
+            rainVol: /Rainy|Oceanic|Wind/.test(name) ? 28 + Math.round(rng() * 14) : 0,
+            spatialMode: name.includes("16D") ? "16d" : (i % 5 === 0 ? "8d" : "off"),
+            spinSpeed: name.includes("16D") ? 0.11 : (i % 5 === 0 ? 0.1 : 0)
+          });
+        });
+
+        return list;
+      }
+
+      const PRESETS = buildPresets();
+      const PRESET_MAP = new Map(PRESETS.map((p) => [p.id, p]));
+
+      /* ============================================================
+         3. PROCEDURAL WEB AUDIO BUFFERS (IMPULSE, RAIN, VINYL)
+         ============================================================ */
+      const irCache = new Map();
+      const MAX_IR_CACHE = 6;
+      const satCurveCache = new Map();
+      const MAX_SAT_CACHE = 10;
+      let rainCache = null;
+      let vinylCache = null;
+
+      function getImpulseBuffer(ctx, type, duration, dampHz) {
+        const qDur = Math.max(0.4, Math.round(duration * 2) / 2);
+        const key = `${ctx.sampleRate}|${type}|${qDur.toFixed(1)}|${Math.round(dampHz / 600)}`;
+        if (irCache.has(key)) {
+          const hit = irCache.get(key);
+          irCache.delete(key);
+          irCache.set(key, hit);
+          return hit;
+        }
+
+        const sr = ctx.sampleRate;
+        const length = Math.max(1024, Math.floor(sr * qDur));
+        const buffer = ctx.createBuffer(2, length, sr);
+        const seedMap = { room: 101, plate: 202, hall: 303, cathedral: 404, shimmer: 505 };
+        const rng = mulberry32((seedMap[type] || 303) + Math.floor(qDur * 100));
+
+        const decayExp = type === "cathedral" ? 2.2 : type === "shimmer" ? 2.0 : type === "room" ? 3.5 : 2.7;
+        const preDelay = type === "hall" ? 0.024 : type === "cathedral" ? 0.042 : type === "room" ? 0.009 : 0.014;
+        const preSamples = Math.floor(preDelay * sr);
+        const alpha = clamp((2 * Math.PI * dampHz) / (sr + 2 * Math.PI * dampHz), 0.02, 0.98);
+
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buffer.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            if (i < preSamples) {
+              data[i] = 0;
+              continue;
+            }
+            const t = (i - preSamples) / Math.max(1, length - preSamples);
+            const env = Math.pow(1 - t, decayExp);
+            let sample = (rng() * 2 - 1);
+
+            if (type !== "plate" && i < preSamples + Math.floor(0.08 * sr) && i % (ch === 0 ? 431 : 509) === 0) {
+              sample *= 2.4;
+            }
+
+            if (type === "shimmer") {
+              sample *= 0.8 + 0.35 * Math.sin(2 * Math.PI * (ch === 0 ? 6.2 : 6.7) * (i / sr));
+            }
+
+            const dynAlpha = clamp(alpha * (1 - t * 0.65), 0.015, 0.98);
+            lp += dynAlpha * (sample - lp);
+            data[i] = lp * env * 0.52;
+          }
+        }
+
+        if (irCache.size >= MAX_IR_CACHE) {
+          const oldestKey = irCache.keys().next().value;
+          irCache.delete(oldestKey);
+        }
+        irCache.set(key, buffer);
+        return buffer;
+      }
+
+      // Lazy mono 2s looped buffers (4x less RAM than 4s stereo, allocated only when > 0%)
+      function getRainBuffer(ctx) {
+        const sr = ctx.sampleRate;
+        if (rainCache && rainCache.sr === sr) return rainCache.buf;
+        const len = Math.floor(sr * 2.0);
+        const rainBuf = ctx.createBuffer(1, len, sr);
+        const rainRng = mulberry32(99117);
+        const out = rainBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, lp = 0;
+        for (let i = 0; i < len; i++) {
+          const w = rainRng() * 2 - 1;
+          b0 = 0.997 * b0 + w * 0.029;
+          b1 = 0.985 * b1 + w * 0.032;
+          b2 = 0.950 * b2 + w * 0.048;
+          let s = (b0 + b1 + b2 + w * 0.06) * 0.55;
+          if (rainRng() < 0.00055) s += (rainRng() * 2 - 1) * 0.24;
+          lp += 0.24 * (s - lp);
+          out[i] = lp;
+        }
+        const fade = Math.floor(sr * 0.05);
+        for (let i = 0; i < fade; i++) {
+          const f = i / fade;
+          out[i] = out[i] * f + out[len - fade + i] * (1 - f);
+        }
+        rainCache = { sr, buf: rainBuf };
+        return rainBuf;
+      }
+
+      function getVinylBuffer(ctx) {
+        const sr = ctx.sampleRate;
+        if (vinylCache && vinylCache.sr === sr) return vinylCache.buf;
+        const len = Math.floor(sr * 2.0);
+        const vinylBuf = ctx.createBuffer(1, len, sr);
+        const vinRng = mulberry32(44882);
+        const out = vinylBuf.getChannelData(0);
+        let hpPrev = 0, xPrev = 0, popEnv = 0;
+        for (let i = 0; i < len; i++) {
+          const w = vinRng() * 2 - 1;
+          const hiss = w * 0.024;
+          if (vinRng() < 0.00042) {
+            popEnv = (vinRng() > 0.5 ? 1 : -1) * (0.28 + vinRng() * 0.48);
+          } else {
+            popEnv *= 0.88;
+          }
+          const raw = hiss + popEnv;
+          const hp = 0.88 * (hpPrev + raw - xPrev);
+          hpPrev = hp;
+          xPrev = raw;
+          out[i] = clamp(hp, -0.9, 0.9);
+        }
+        const fade = Math.floor(sr * 0.04);
+        for (let i = 0; i < fade; i++) {
+          const f = i / fade;
+          out[i] = out[i] * f + out[len - fade + i] * (1 - f);
+        }
+        vinylCache = { sr, buf: vinylBuf };
+        return vinylBuf;
+      }
+
+      function createSaturationCurve(drive) {
+        const safeDrive = clamp(Math.round(drive * 20) / 20, 0, 0.65);
+        if (satCurveCache.has(safeDrive)) return satCurveCache.get(safeDrive);
+        const samples = 512;
+        const curve = new Float32Array(samples);
+        const k = 1 + safeDrive * 12;
+        const norm = Math.tanh(k);
+        const outComp = 1 - safeDrive * 0.16;
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = safeDrive <= 0.005 ? x : (Math.tanh(x * k) / norm) * outComp;
+        }
+        if (satCurveCache.size >= MAX_SAT_CACHE) {
+          satCurveCache.delete(satCurveCache.keys().next().value);
+        }
+        satCurveCache.set(safeDrive, curve);
+        return curve;
+      }
+
+      // Automatic headroom trim prevents EQ boosts, reverb, echo, drive, or ambience from overloading DSP nodes
+      function computeHeadroomGain(dsp) {
+        const posEqDb = Math.max(0, dsp.bassGain) * 0.52
+          + Math.max(0, dsp.midGain) * 0.40
+          + Math.max(0, dsp.trebleGain) * 0.32;
+        const wetLoad = (dsp.reverbMix / 100) * 0.24
+          + (dsp.delayMix / 100) * 0.16
+          + (dsp.combMix || 0) * 0.24;
+        const driveLoad = clamp(dsp.drive, 0, 0.65) * 0.18;
+        const dbCut = Math.min(14, posEqDb + wetLoad * 5.5 + driveLoad * 4);
+        return clamp(Math.pow(10, -dbCut / 20), 0.28, 0.90);
+      }
+
+      /* ============================================================
+         4. SHARED DSP GRAPH BUILDER (LIVE & OFFLINE IDENTICAL)
+         ============================================================ */
+      function buildDspChain(ctx, sourceNode, dsp, options = {}) {
+        const {
+          isOffline = false,
+          totalDuration = 30,
+          phaseOffset = 0
+        } = options;
+
+        const now = ctx.currentTime;
+
+        // Input headroom gain staging (zero internal clipping)
+        const inputTrim = ctx.createGain();
+        inputTrim.gain.setValueAtTime(computeHeadroomGain(dsp), now);
+
+        // Input EQ & filters
+        const hp = ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(dsp.hpFreq, now);
+        hp.Q.setValueAtTime(0.707, now);
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(dsp.lpFreq, now);
+        lp.Q.setValueAtTime(0.707, now);
+
+        const bass = ctx.createBiquadFilter();
+        bass.type = "lowshelf";
+        bass.frequency.setValueAtTime(105, now);
+        bass.gain.setValueAtTime(dsp.bassGain, now);
+
+        const mid = ctx.createBiquadFilter();
+        mid.type = "peaking";
+        mid.frequency.setValueAtTime(dsp.midFreq, now);
+        mid.Q.setValueAtTime(1.1, now);
+        mid.gain.setValueAtTime(dsp.midGain, now);
+
+        const treble = ctx.createBiquadFilter();
+        treble.type = "highshelf";
+        treble.frequency.setValueAtTime(6500, now);
+        treble.gain.setValueAtTime(dsp.trebleGain, now);
+
+        sourceNode.connect(inputTrim);
+        inputTrim.connect(hp);
+        hp.connect(lp);
+        lp.connect(bass);
+        bass.connect(mid);
+        mid.connect(treble);
+
+        // Bypass WaveShaper completely when drive is negligible (saves CPU & RAM)
+        let preCombNode = treble;
+        if (dsp.drive > 0.005) {
+          const shaper = ctx.createWaveShaper();
+          try {
+            shaper.oversample = isOffline ? "4x" : "2x";
+          } catch (_) {
+            shaper.oversample = "2x";
+          }
+          shaper.curve = createSaturationCurve(dsp.drive);
+          treble.connect(shaper);
+          preCombNode = shaper;
+        }
+
+        // Optional Comb Filter (Robot / Dreamcore / Metallic voices)
+        const postComb = ctx.createGain();
+        postComb.gain.setValueAtTime(1, now);
+        if (dsp.combDelay > 0.001 && dsp.combMix > 0.005) {
+          const safeCombMix = clamp(dsp.combMix, 0, 0.72);
+          const combDry = ctx.createGain();
+          combDry.gain.setValueAtTime(1 - safeCombMix * 0.48, now);
+          const combWet = ctx.createGain();
+          combWet.gain.setValueAtTime(safeCombMix * 0.85, now);
+          const combDelayNode = ctx.createDelay(0.1);
+          combDelayNode.delayTime.setValueAtTime(dsp.combDelay, now);
+          const combFb = ctx.createGain();
+          combFb.gain.setValueAtTime(clamp(dsp.combFeedback, 0, 0.68), now);
+
+          preCombNode.connect(combDry);
+          combDry.connect(postComb);
+
+          preCombNode.connect(combDelayNode);
+          combDelayNode.connect(combFb);
+          combFb.connect(combDelayNode);
+          combDelayNode.connect(combWet);
+          combWet.connect(postComb);
+        } else {
+          preCombNode.connect(postComb);
+        }
+
+        // Dry + Reverb + Echo bus (lazy Convolver allocation saves significant RAM)
+        const spatialInput = ctx.createGain();
+        spatialInput.gain.setValueAtTime(1, now);
+
+        const revFrac = clamp(dsp.reverbMix / 100, 0, 1);
+        const dryGain = ctx.createGain();
+        dryGain.gain.setValueAtTime(clamp(1 - revFrac * 0.42, 0.35, 1), now);
+        postComb.connect(dryGain);
+        dryGain.connect(spatialInput);
+
+        let reverbWet = null;
+        let convolver = null;
+        function attachReverb(mixPct) {
+          if (reverbWet) return reverbWet.gain;
+          reverbWet = ctx.createGain();
+          reverbWet.gain.setValueAtTime((clamp(mixPct / 100, 0, 1)) * 0.78, ctx.currentTime);
+          convolver = ctx.createConvolver();
+          convolver.buffer = getImpulseBuffer(ctx, dsp.reverbType, dsp.reverbTime, dsp.reverbDamp);
+          postComb.connect(convolver);
+          convolver.connect(reverbWet);
+          reverbWet.connect(spatialInput);
+          return reverbWet.gain;
+        }
+        if (revFrac > 0.005) {
+          attachReverb(dsp.reverbMix);
+        }
+
+        // Echo / Slapback Delay
+        if (dsp.delayMix > 0) {
+          const delayNode = ctx.createDelay(1.2);
+          delayNode.delayTime.setValueAtTime(dsp.delayTime, now);
+          const delayLp = ctx.createBiquadFilter();
+          delayLp.type = "lowpass";
+          delayLp.frequency.setValueAtTime(4200, now);
+          const delayFb = ctx.createGain();
+          delayFb.gain.setValueAtTime(clamp(dsp.delayFeedback, 0, 0.62), now);
+          const delayWet = ctx.createGain();
+          delayWet.gain.setValueAtTime((clamp(dsp.delayMix, 0, 75) / 100) * 0.58, now);
+
+          postComb.connect(delayNode);
+          delayNode.connect(delayLp);
+          delayLp.connect(delayFb);
+          delayFb.connect(delayNode);
+          delayLp.connect(delayWet);
+          delayWet.connect(spatialInput);
+        }
+
+        // 8D / 16D Real-Time Spatial Orbit Stage (manual toggle only)
+        const panner = ctx.createStereoPanner();
+        const rearFilter = ctx.createBiquadFilter();
+        rearFilter.type = "lowpass";
+        rearFilter.frequency.setValueAtTime(20000, now);
+        rearFilter.Q.setValueAtTime(0.6, now);
+
+        const orbitGain = ctx.createGain();
+        orbitGain.gain.setValueAtTime(1, now);
+
+        spatialInput.connect(rearFilter);
+        rearFilter.connect(orbitGain);
+        orbitGain.connect(panner);
+
+        const lfoNodes = [];
+        const activeSpatial = dsp.spatialMode !== "off" && dsp.spinSpeed > 0.001;
+
+        if (activeSpatial) {
+          const depth = clamp(dsp.spatialDepth, 0.2, 0.96);
+          if (isOffline) {
+            const steps = Math.max(64, Math.min(8192, Math.ceil(totalDuration * 30)));
+            const panCurve = new Float32Array(steps);
+            const freqCurve = new Float32Array(steps);
+            const gainCurve = new Float32Array(steps);
+            for (let i = 0; i < steps; i++) {
+              const t = (i / (steps - 1)) * totalDuration;
+              const angle = phaseOffset + 2 * Math.PI * dsp.spinSpeed * t;
+              panCurve[i] = Math.sin(angle) * depth;
+              if (dsp.spatialMode === "16d") {
+                const rearAmount = (1 - Math.cos(angle)) * 0.5;
+                freqCurve[i] = 20000 - rearAmount * 11500;
+                gainCurve[i] = 1 - rearAmount * 0.16;
+              } else {
+                freqCurve[i] = 20000;
+                gainCurve[i] = 1;
+              }
+            }
+            panner.pan.setValueCurveAtTime(panCurve, now, totalDuration);
+            if (dsp.spatialMode === "16d") {
+              rearFilter.frequency.setValueCurveAtTime(freqCurve, now, totalDuration);
+              orbitGain.gain.setValueCurveAtTime(gainCurve, now, totalDuration);
+            }
+          } else {
+            const oscPan = ctx.createOscillator();
+            oscPan.type = "sine";
+            oscPan.frequency.setValueAtTime(dsp.spinSpeed, now);
+            const panDepth = ctx.createGain();
+            panDepth.gain.setValueAtTime(depth, now);
+            oscPan.connect(panDepth);
+            panDepth.connect(panner.pan);
+            oscPan.start(now);
+            lfoNodes.push(oscPan);
+
+            if (dsp.spatialMode === "16d") {
+              const cosWave = ctx.createPeriodicWave(new Float32Array([0, 1]), new Float32Array([0, 0]));
+              const oscRear = ctx.createOscillator();
+              oscRear.setPeriodicWave(cosWave);
+              oscRear.frequency.setValueAtTime(dsp.spinSpeed, now);
+
+              const freqDepth = ctx.createGain();
+              freqDepth.gain.setValueAtTime(5800, now);
+              rearFilter.frequency.setValueAtTime(14200, now);
+              oscRear.connect(freqDepth);
+              freqDepth.connect(rearFilter.frequency);
+
+              const gDepth = ctx.createGain();
+              gDepth.gain.setValueAtTime(0.08, now);
+              orbitGain.gain.setValueAtTime(0.92, now);
+              oscRear.connect(gDepth);
+              gDepth.connect(orbitGain.gain);
+
+              oscRear.start(now);
+              lfoNodes.push(oscRear);
+            }
+          }
+        }
+
+        // Ambience Bus (lazy mono Rain + Vinyl loops allocated only when volume > 0)
+        const busSum = ctx.createGain();
+        busSum.gain.setValueAtTime(1, now);
+        panner.connect(busSum);
+
+        let rainSource = null;
+        let rainGain = null;
+        function attachRain(volPct) {
+          if (rainGain) return rainGain.gain;
+          rainSource = ctx.createBufferSource();
+          rainSource.buffer = getRainBuffer(ctx);
+          rainSource.loop = true;
+          rainGain = ctx.createGain();
+          rainGain.gain.setValueAtTime((volPct / 100) * 0.34, ctx.currentTime);
+          rainSource.connect(rainGain);
+          rainGain.connect(busSum);
+          rainSource.start(ctx.currentTime);
+          return rainGain.gain;
+        }
+        if (dsp.rainVol > 0) {
+          attachRain(dsp.rainVol);
+        }
+
+        let vinylSource = null;
+        let vinylGain = null;
+        function attachVinyl(volPct) {
+          if (vinylGain) return vinylGain.gain;
+          vinylSource = ctx.createBufferSource();
+          vinylSource.buffer = getVinylBuffer(ctx);
+          vinylSource.loop = true;
+          vinylGain = ctx.createGain();
+          vinylGain.gain.setValueAtTime((volPct / 100) * 0.36, ctx.currentTime);
+          vinylSource.connect(vinylGain);
+          vinylGain.connect(busSum);
+          vinylSource.start(ctx.currentTime);
+          return vinylGain.gain;
+        }
+        if (dsp.vinylVol > 0) {
+          attachVinyl(dsp.vinylVol);
+        }
+
+        // Tone glue compressor
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(dsp.compThreshold, now);
+        comp.knee.setValueAtTime(16, now);
+        comp.ratio.setValueAtTime(dsp.compRatio, now);
+        comp.attack.setValueAtTime(0.01, now);
+        comp.release.setValueAtTime(0.18, now);
+
+        // Master anti-clipping brickwall safety limiter (-1.5 dB, 20:1, fast attack, smooth release)
+        const brickwall = ctx.createDynamicsCompressor();
+        brickwall.threshold.setValueAtTime(-1.5, now);
+        brickwall.knee.setValueAtTime(0, now);
+        brickwall.ratio.setValueAtTime(20, now);
+        brickwall.attack.setValueAtTime(0.002, now);
+        brickwall.release.setValueAtTime(0.12, now);
+
+        // Master ceiling gain (0.72 - 0.90 safe range)
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(clamp(dsp.outputGain, 0.72, 0.90), now);
+
+        busSum.connect(comp);
+        comp.connect(brickwall);
+        brickwall.connect(masterGain);
+
+        const params = {
+          inputTrim: inputTrim.gain,
+          bassGain: bass.gain,
+          dryGain: dryGain.gain,
+          get reverbWet() { return reverbWet ? reverbWet.gain : null; },
+          get rainGain() { return rainGain ? rainGain.gain : null; },
+          get vinylGain() { return vinylGain ? vinylGain.gain : null; },
+          panLfoFreqs: lfoNodes.map((n) => n.frequency)
+        };
+
+        return {
+          outputNode: masterGain,
+          params,
+          attachReverb,
+          attachRain,
+          attachVinyl,
+          stopExtra: () => {
+            if (rainSource) { try { rainSource.stop(); } catch (_) {} }
+            if (vinylSource) { try { vinylSource.stop(); } catch (_) {} }
+            lfoNodes.forEach((o) => { try { o.stop(); } catch (_) {} });
+          }
+        };
+      }
+
+      /* ============================================================
+         5. WAV ENCODER (16-BIT PCM STEREO)
+         ============================================================ */
+      async function encodeWav16Async(audioBuffer, { onProgress, isCancelled } = {}) {
+        const numChannels = Math.min(2, audioBuffer.numberOfChannels);
+        const sampleRate = audioBuffer.sampleRate;
+        const numFrames = audioBuffer.length;
+        const bytesPerSample = 2;
+        const blockAlign = numChannels * bytesPerSample;
+        const dataSize = numFrames * blockAlign;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * blockAlign, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, dataSize, true);
+
+        const channels = [];
+        let peak = 0;
+        for (let c = 0; c < numChannels; c++) {
+          const data = audioBuffer.getChannelData(c);
+          channels.push(data);
+          for (let i = 0; i < numFrames; i++) {
+            const abs = Math.abs(data[i]);
+            if (abs > peak) peak = abs;
+          }
+        }
+        const scale = peak > 0.94 ? 0.92 / peak : 1.0;
+
+        const chunkSize = 131072;
+        let offset = 44;
+        for (let start = 0; start < numFrames; start += chunkSize) {
+          if (isCancelled && isCancelled()) return null;
+          const end = Math.min(numFrames, start + chunkSize);
+          for (let i = start; i < end; i++) {
+            for (let c = 0; c < numChannels; c++) {
+              const s = clamp(channels[c][i] * scale, -1, 1);
+              view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+              offset += 2;
+            }
+          }
+          if (onProgress) onProgress(end / Math.max(1, numFrames));
+          await new Promise((r) => setTimeout(r, 0));
+        }
+        if (isCancelled && isCancelled()) return null;
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      /* ============================================================
+         6. BUILT-IN PROCEDURAL DEMO TRACK (ZERO EXTERNAL AUDIO)
+         ============================================================ */
+      async function createDemoBuffer() {
+        const sr = 44100;
+        const dur = 16;
+        const off = new OfflineAudioContext(2, sr * dur, sr);
+
+        // Warm late-night electric piano chord progression (Am9 -> Fmaj9 -> Dm9 -> Em7)
+        const chords = [
+          [220.0, 261.63, 329.63, 392.0, 493.88],
+          [174.61, 220.0, 261.63, 329.63, 392.0],
+          [146.83, 174.61, 220.0, 261.63, 329.63],
+          [164.81, 196.0, 246.94, 293.66, 392.0]
+        ];
+        const bassNotes = [55.0, 43.65, 36.71, 41.20];
+        const master = off.createGain();
+        master.gain.setValueAtTime(0.75, 0);
+        const masterLp = off.createBiquadFilter();
+        masterLp.type = "lowpass";
+        masterLp.frequency.setValueAtTime(5200, 0);
+        master.connect(masterLp);
+        masterLp.connect(off.destination);
+
+        // Lush pads + plucked melody
+        chords.forEach((chord, ci) => {
+          const t0 = ci * 4;
+          chord.forEach((freq, ni) => {
+            const osc = off.createOscillator();
+            osc.type = ni % 2 === 0 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, t0);
+            const g = off.createGain();
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(0.085, t0 + 0.18);
+            g.gain.exponentialRampToValueAtTime(0.025, t0 + 3.85);
+            g.gain.linearRampToValueAtTime(0.0001, t0 + 4.0);
+            const pan = off.createStereoPanner();
+            pan.pan.setValueAtTime((ni - 2) * 0.28, t0);
+            osc.connect(g);
+            g.connect(pan);
+            pan.connect(master);
+            osc.start(t0);
+            osc.stop(t0 + 4.02);
+          });
+
+          // Arpeggio top line
+          for (let step = 0; step < 8; step++) {
+            const ts = t0 + step * 0.5;
+            const note = chord[(step + ci) % chord.length] * (step % 3 === 0 ? 2 : 1);
+            const osc = off.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(note, ts);
+            const g = off.createGain();
+            g.gain.setValueAtTime(0.0001, ts);
+            g.gain.linearRampToValueAtTime(0.09, ts + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, ts + 0.48);
+            const pan = off.createStereoPanner();
+            pan.pan.setValueAtTime(Math.sin(step * 0.9) * 0.45, ts);
+            osc.connect(g);
+            g.connect(pan);
+            pan.connect(master);
+            osc.start(ts);
+            osc.stop(ts + 0.5);
+          }
+
+          // Deep warm bass pulse
+          for (let b = 0; b < 2; b++) {
+            const tb = t0 + b * 2;
+            const osc = off.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(bassNotes[ci] * 2, tb);
+            osc.frequency.exponentialRampToValueAtTime(bassNotes[ci], tb + 0.14);
+            const g = off.createGain();
+            g.gain.setValueAtTime(0.001, tb);
+            g.gain.linearRampToValueAtTime(0.32, tb + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.002, tb + 1.9);
+            osc.connect(g);
+            g.connect(master);
+            osc.start(tb);
+            osc.stop(tb + 1.95);
+          }
+        });
+
+        // Soft kick & brushed hat groove
+        for (let beat = 0; beat < 32; beat++) {
+          const tb = beat * 0.5;
+          if (beat % 2 === 0) {
+            const k = off.createOscillator();
+            k.type = "sine";
+            k.frequency.setValueAtTime(128, tb);
+            k.frequency.exponentialRampToValueAtTime(42, tb + 0.16);
+            const kg = off.createGain();
+            kg.gain.setValueAtTime(0.4, tb);
+            kg.gain.exponentialRampToValueAtTime(0.001, tb + 0.24);
+            k.connect(kg);
+            kg.connect(off.destination);
+            k.start(tb);
+            k.stop(tb + 0.25);
+          }
+        }
+
+        return await off.startRendering();
+      }
+
+      /* ============================================================
+         7. APPLICATION STATE
+         ============================================================ */
+      const FAV_STORAGE_KEY = "vengeaudio_favorites_v1";
+      const SPATIAL_STORAGE_KEY = "vengeaudio_spatial_v1";
+      let favorites = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) favorites = new Set(saved);
+      } catch (_) {}
+
+      // Per-preset manual spatial mode overrides (default: "off" for every preset)
+      let spatialOverrides = {};
+      try {
+        const savedSpatial = JSON.parse(localStorage.getItem(SPATIAL_STORAGE_KEY) || "{}");
+        if (savedSpatial && typeof savedSpatial === "object") spatialOverrides = savedSpatial;
+      } catch (_) {}
+
+      function getSpatialMode(presetId) {
+        const mode = spatialOverrides[presetId];
+        return (mode === "8d" || mode === "16d") ? mode : "off";
+      }
+
+      function saveSpatialOverrides() {
+        try {
+          localStorage.setItem(SPATIAL_STORAGE_KEY, JSON.stringify(spatialOverrides));
+        } catch (_) {}
+      }
+
+      function buildEffectiveDsp(preset) {
+        const mode = getSpatialMode(preset.id);
+        const suggestedSpin = preset.dsp.spinSpeed > 0.01 ? preset.dsp.spinSpeed : 0.16;
+        return {
+          ...preset.dsp,
+          spatialMode: mode,
+          spinSpeed: mode === "off" ? 0 : suggestedSpin,
+          spatialDepth: preset.dsp.spatialDepth > 0.2 ? preset.dsp.spatialDepth : 0.92
+        };
+      }
+
+      const state = {
+        audioCtx: null,
+        analyser: null,
+        sourceBuffer: null,
+        trackName: "",
+        peaks: [],
+        isPlaying: false,
+        loop: false,
+        sourceOffset: 0,      // current buffer position in source seconds
+        playStartCtxTime: 0,
+        activeNodeGraph: null,
+        activeSource: null,
+        fadeGain: null,
+        activePreset: PRESETS[0],
+        dsp: buildEffectiveDsp(PRESETS[0]),
+        modified: false,
+        category: "All",
+        searchQuery: "",
+        exporting: false,
+        orbitPhase: 0,
+        lastFrameTime: performance.now(),
+        draggingScrub: false,
+        rafId: null,
+        waveformDirty: true,
+        waveCache: null,
+        waveCacheW: 0,
+        waveCacheH: 0,
+        analyserBins: null
+      };
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ============================================================
+         8. DOM REFERENCES
+         ============================================================ */
+      const el = {
+        themeSelect: document.getElementById("themeSelect"),
+        uploadStatusPill: document.getElementById("uploadStatusPill"),
+        uploadStatusText: document.getElementById("uploadStatusText"),
+        fileInput: document.getElementById("fileInput"),
+        dropzone: document.getElementById("dropzone"),
+        browseBtn: document.getElementById("browseBtn"),
+        demoTrackBtn: document.getElementById("demoTrackBtn"),
+        errorBanner: document.getElementById("errorBanner"),
+        errorText: document.getElementById("errorText"),
+        errorCloseBtn: document.getElementById("errorCloseBtn"),
+        playerPanel: document.getElementById("playerPanel"),
+        orbitIndicator: document.getElementById("orbitIndicator"),
+        orbitCanvas: document.getElementById("orbitCanvas"),
+        orbitLabel: document.getElementById("orbitLabel"),
+        trackTitle: document.getElementById("trackTitle"),
+        activePresetName: document.getElementById("activePresetName"),
+        activePresetSummary: document.getElementById("activePresetSummary"),
+        modifiedBadge: document.getElementById("modifiedBadge"),
+        changeFileBtn: document.getElementById("changeFileBtn"),
+        exportWavBtn: document.getElementById("exportWavBtn"),
+        exportWavLabel: document.getElementById("exportWavLabel"),
+        exportProgressBar: document.getElementById("exportProgressBar"),
+        exportProgressPanel: document.getElementById("exportProgressPanel"),
+        exportStageLabel: document.getElementById("exportStageLabel"),
+        exportPctLabel: document.getElementById("exportPctLabel"),
+        exportCancelBtn: document.getElementById("exportCancelBtn"),
+        exportTrackFill: document.getElementById("exportTrackFill"),
+        exportStagesRow: document.getElementById("exportStagesRow"),
+        waveformWrap: document.getElementById("waveformWrap"),
+        waveformCanvas: document.getElementById("waveformCanvas"),
+        waveformTooltip: document.getElementById("waveformTooltip"),
+        playPauseBtn: document.getElementById("playPauseBtn"),
+        playIcon: document.getElementById("playIcon"),
+        pauseIcon: document.getElementById("pauseIcon"),
+        loopBtn: document.getElementById("loopBtn"),
+        playerSpatialSeg: document.getElementById("playerSpatialSeg"),
+        currentTimeEl: document.getElementById("currentTimeEl"),
+        durationTimeEl: document.getElementById("durationTimeEl"),
+        fineTuneToggleBtn: document.getElementById("fineTuneToggleBtn"),
+        finetuneDrawer: document.getElementById("finetuneDrawer"),
+        resetTuneBtn: document.getElementById("resetTuneBtn"),
+        sliderSpeed: document.getElementById("sliderSpeed"),
+        sliderReverb: document.getElementById("sliderReverb"),
+        sliderBass: document.getElementById("sliderBass"),
+        sliderSpin: document.getElementById("sliderSpin"),
+        sliderRain: document.getElementById("sliderRain"),
+        sliderVinyl: document.getElementById("sliderVinyl"),
+        valSpeed: document.getElementById("valSpeed"),
+        valReverb: document.getElementById("valReverb"),
+        valBass: document.getElementById("valBass"),
+        valSpin: document.getElementById("valSpin"),
+        valRain: document.getElementById("valRain"),
+        valVinyl: document.getElementById("valVinyl"),
+        searchInput: document.getElementById("searchInput"),
+        searchClearBtn: document.getElementById("searchClearBtn"),
+        presetCount: document.getElementById("presetCount"),
+        randomMoodBtn: document.getElementById("randomMoodBtn"),
+        filterChips: document.getElementById("filterChips"),
+        presetGrid: document.getElementById("presetGrid"),
+        toastRegion: document.getElementById("toastRegion")
+      };
+
+      /* ============================================================
+         9. TOAST & ERROR HELPERS
+         ============================================================ */
+      function showToast(message, type = "info") {
+        const div = document.createElement("div");
+        div.className = `toast ${type}`;
+        div.textContent = message;
+        el.toastRegion.appendChild(div);
+        window.setTimeout(() => {
+          div.style.opacity = "0";
+          div.style.transform = "translateY(8px)";
+          div.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+          window.setTimeout(() => div.remove(), 220);
+        }, 3400);
+      }
+
+      function showError(msg) {
+        el.errorText.textContent = msg;
+        el.errorBanner.classList.add("visible");
+      }
+
+      function hideError() {
+        el.errorBanner.classList.remove("visible");
+      }
+
+      /* ============================================================
+         10. AUDIO CONTEXT & PLAYBACK ENGINE
+         ============================================================ */
+      function ensureAudioContext() {
+        if (!state.audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) throw new Error("Web Audio API is not supported in this browser.");
+          state.audioCtx = new AC();
+          state.analyser = state.audioCtx.createAnalyser();
+          state.analyser.fftSize = 128;
+          state.analyser.smoothingTimeConstant = 0.78;
+          state.analyser.connect(state.audioCtx.destination);
+        }
+        if (state.audioCtx.state === "suspended") {
+          state.audioCtx.resume().catch(() => {});
+        }
+        return state.audioCtx;
+      }
+
+      function getCurrentSourcePosition() {
+        if (!state.sourceBuffer) return 0;
+        if (!state.isPlaying || !state.audioCtx) return clamp(state.sourceOffset, 0, state.sourceBuffer.duration);
+        const elapsed = Math.max(0, state.audioCtx.currentTime - state.playStartCtxTime);
+        let pos = state.sourceOffset + elapsed * state.dsp.speed;
+        if (state.loop && state.sourceBuffer.duration > 0) {
+          pos = pos % state.sourceBuffer.duration;
+        } else {
+          pos = clamp(pos, 0, state.sourceBuffer.duration);
+        }
+        return pos;
+      }
+
+      function teardownActiveGraph(fadeSec = 0.015) {
+        const oldSource = state.activeSource;
+        const oldGraph = state.activeNodeGraph;
+        const oldFade = state.fadeGain;
+        state.activeSource = null;
+        state.activeNodeGraph = null;
+        state.fadeGain = null;
+
+        if (!oldSource && !oldGraph) return;
+        const ctx = state.audioCtx;
+        if (oldFade && ctx) {
+          const t = ctx.currentTime;
+          try {
+            oldFade.gain.cancelScheduledValues(t);
+            oldFade.gain.setValueAtTime(oldFade.gain.value, t);
+            oldFade.gain.linearRampToValueAtTime(0, t + fadeSec);
+          } catch (_) {}
+        }
+
+        const delayMs = Math.max(10, Math.round(fadeSec * 1000) + 12);
+        setTimeout(() => {
+          if (oldSource) {
+            oldSource.onended = null;
+            try { oldSource.stop(); } catch (_) {}
+            try { oldSource.disconnect(); } catch (_) {}
+          }
+          if (oldGraph) {
+            oldGraph.stopExtra();
+            try { oldGraph.outputNode.disconnect(); } catch (_) {}
+          }
+          if (oldFade) {
+            try { oldFade.disconnect(); } catch (_) {}
+          }
+        }, delayMs);
+      }
+
+      function startPlaybackAt(offsetSec) {
+        if (!state.sourceBuffer) return;
+        const ctx = ensureAudioContext();
+        teardownActiveGraph(0.024);
+
+        const clampedOffset = clamp(offsetSec, 0, Math.max(0, state.sourceBuffer.duration - 0.02));
+        const src = ctx.createBufferSource();
+        src.buffer = state.sourceBuffer;
+        src.playbackRate.setValueAtTime(state.dsp.speed, ctx.currentTime);
+        src.loop = state.loop;
+
+        const graph = buildDspChain(ctx, src, state.dsp, {
+          isOffline: false,
+          phaseOffset: state.orbitPhase
+        });
+
+        const fade = ctx.createGain();
+        fade.gain.setValueAtTime(0.0001, ctx.currentTime);
+        fade.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.026);
+
+        graph.outputNode.connect(fade);
+        fade.connect(state.analyser);
+
+        src.onended = () => {
+          if (state.activeSource !== src) return;
+          if (!state.loop) {
+            state.isPlaying = false;
+            state.sourceOffset = 0;
+            teardownActiveGraph(0.02);
+            syncTransportUI();
+            drawWaveform();
+            renderPresetGridState();
+          }
+        };
+
+        state.sourceOffset = clampedOffset;
+        state.playStartCtxTime = ctx.currentTime;
+        state.orbitPhase = 0;
+        state.activeSource = src;
+        state.activeNodeGraph = graph;
+        state.fadeGain = fade;
+        state.isPlaying = true;
+
+        src.start(ctx.currentTime, clampedOffset);
+        syncTransportUI();
+        ensureRafLoop();
+        renderPresetGridState();
+      }
+
+      function pausePlayback() {
+        if (!state.isPlaying) return;
+        state.sourceOffset = getCurrentSourcePosition();
+        state.isPlaying = false;
+        teardownActiveGraph(0.026);
+        syncTransportUI();
+        drawWaveform();
+        renderPresetGridState();
+      }
+
+      function togglePlayPause() {
+        if (!state.sourceBuffer) {
+          showToast("Upload a track or load the built-in synth loop first.", "info");
+          return;
+        }
+        if (state.isPlaying) {
+          pausePlayback();
+        } else {
+          if (state.sourceOffset >= state.sourceBuffer.duration - 0.05) {
+            state.sourceOffset = 0;
+          }
+          startPlaybackAt(state.sourceOffset);
+        }
+      }
+
+      function seekTo(sourceSec) {
+        if (!state.sourceBuffer) return;
+        const clamped = clamp(sourceSec, 0, Math.max(0, state.sourceBuffer.duration - 0.02));
+        state.sourceOffset = clamped;
+        if (state.isPlaying) {
+          startPlaybackAt(clamped);
+        } else {
+          syncTransportUI();
+          drawWaveform();
+        }
+      }
+
+      function applySpatialMode(presetId, mode, { updateLive = true } = {}) {
+        const cleanMode = (mode === "8d" || mode === "16d") ? mode : "off";
+        if (cleanMode === "off") {
+          delete spatialOverrides[presetId];
+        } else {
+          spatialOverrides[presetId] = cleanMode;
+        }
+        saveSpatialOverrides();
+
+        if (updateLive && state.activePreset && state.activePreset.id === presetId) {
+          const basePreset = state.activePreset;
+          const suggestedSpin = basePreset.dsp.spinSpeed > 0.01 ? basePreset.dsp.spinSpeed : 0.16;
+          state.dsp.spatialMode = cleanMode;
+          state.dsp.spinSpeed = cleanMode === "off" ? 0 : (state.dsp.spinSpeed > 0.01 ? state.dsp.spinSpeed : suggestedSpin);
+          state.dsp.spatialDepth = basePreset.dsp.spatialDepth > 0.2 ? basePreset.dsp.spatialDepth : 0.92;
+          syncSlidersFromDsp();
+          syncActivePresetDisplay();
+          if (state.isPlaying) {
+            startPlaybackAt(getCurrentSourcePosition());
+          }
+        }
+        renderPresetGridState();
+      }
+
+      function applyPreset(preset, { autoPlay = false, toggleIfSame = false } = {}) {
+        const isSame = state.activePreset && state.activePreset.id === preset.id;
+        if (isSame && toggleIfSame) {
+          togglePlayPause();
+          return;
+        }
+
+        const currentPos = getCurrentSourcePosition();
+        state.activePreset = preset;
+        state.dsp = buildEffectiveDsp(preset);
+        state.modified = false;
+        syncSlidersFromDsp();
+        syncActivePresetDisplay();
+
+        if (state.sourceBuffer) {
+          if (state.isPlaying || autoPlay) {
+            startPlaybackAt(currentPos >= state.sourceBuffer.duration - 0.05 ? 0 : currentPos);
+          } else {
+            syncTransportUI();
+            drawWaveform();
+          }
+        } else if (autoPlay) {
+          showToast("Preset selected — drop an audio file or load the synth loop to listen.", "info");
+        }
+        renderPresetGridState();
+      }
+
+      /* ============================================================
+         12. AUDIO FILE DECODING & WAVEFORM PEAKS
+         ============================================================ */
+      function computePeaks(buffer, bucketCount = 160) {
+        const ch0 = buffer.getChannelData(0);
+        const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : ch0;
+        const block = Math.max(1, Math.floor(ch0.length / bucketCount));
+        const peaks = new Float32Array(bucketCount);
+        let maxPeak = 0.01;
+        for (let i = 0; i < bucketCount; i++) {
+          let p = 0;
+          const start = i * block;
+          const end = Math.min(ch0.length, start + block);
+          const step = Math.max(1, Math.floor((end - start) / 64));
+          for (let j = start; j < end; j += step) {
+            const v = Math.max(Math.abs(ch0[j]), Math.abs(ch1[j]));
+            if (v > p) p = v;
+          }
+          peaks[i] = p;
+          if (p > maxPeak) maxPeak = p;
+        }
+        for (let i = 0; i < bucketCount; i++) {
+          peaks[i] = peaks[i] / maxPeak;
+        }
+        return peaks;
+      }
+
+      function setLoadedBuffer(buffer, name, extLabel = "Audio") {
+        pausePlayback();
+        state.sourceBuffer = buffer;
+        state.trackName = name;
+        state.peaks = computePeaks(buffer, 180);
+        state.sourceOffset = 0;
+
+        el.dropzone.style.display = "none";
+        el.playerPanel.classList.add("visible");
+        el.trackTitle.textContent = name;
+        el.uploadStatusPill.classList.add("loaded");
+        el.uploadStatusText.textContent = `${name} (${formatTime(buffer.duration)})`;
+
+        hideError();
+        state.waveformDirty = true;
+        syncActivePresetDisplay();
+        syncTransportUI();
+        drawWaveform();
+        showToast(`Loaded "${name}" — ${extLabel} ready.`, "success");
+      }
+
+      async function handleFileUpload(file) {
+        if (!file) return;
+        hideError();
+        const allowedExt = /\.(mp3|wav|flac|ogg|m4a|aac|webm)$/i;
+        if (!file.type.startsWith("audio/") && !allowedExt.test(file.name)) {
+          showError(`"${file.name}" is not a supported audio format. Please upload MP3, WAV, FLAC, OGG, M4A, AAC, or WEBM.`);
+          return;
+        }
+
+        el.uploadStatusText.textContent = "Decoding audio...";
+        try {
+          const ctx = ensureAudioContext();
+          const arrayBuf = await file.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arrayBuf);
+          const ext = (file.name.split(".").pop() || "AUDIO").toUpperCase();
+          setLoadedBuffer(decoded, file.name, ext);
+        } catch (err) {
+          el.uploadStatusPill.classList.remove("loaded");
+          el.uploadStatusText.textContent = state.sourceBuffer ? state.trackName : "Ready for audio upload";
+          showError(`Could not decode "${file.name}". The file may be corrupted or use an unsupported codec in this browser. Try MP3, WAV, or OGG.`);
+        }
+      }
+
+      el.browseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.fileInput.click();
+      });
+
+      el.changeFileBtn.addEventListener("click", () => {
+        el.fileInput.value = "";
+        el.fileInput.click();
+      });
+
+      el.dropzone.addEventListener("click", () => el.fileInput.click());
+      el.dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleFileUpload(f);
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        el.dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.add("dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((evt) => {
+        el.dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.remove("dragover");
+        });
+      });
+
+      el.dropzone.addEventListener("drop", (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleFileUpload(f);
+      });
+
+      // Global drop onto player panel to replace song seamlessly
+      window.addEventListener("dragover", (e) => e.preventDefault());
+      window.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleFileUpload(f);
+      });
+
+      el.demoTrackBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        el.demoTrackBtn.disabled = true;
+        const originalText = el.demoTrackBtn.querySelector("span").textContent;
+        el.demoTrackBtn.querySelector("span").textContent = "Synthesizing...";
+        try {
+          const buf = await createDemoBuffer();
+          setLoadedBuffer(buf, "Midnight-Synth-Loop.wav", "Built-in Demo");
+          startPlaybackAt(0);
+        } catch (err) {
+          showError("Could not synthesize demo loop in this browser.");
+        } finally {
+          el.demoTrackBtn.disabled = false;
+          el.demoTrackBtn.querySelector("span").textContent = originalText;
+        }
+      });
+
+      el.errorCloseBtn.addEventListener("click", hideError);
+
+      /* ============================================================
+         13. FINE-TUNE SLIDERS (LIVE REAL-TIME UPDATES)
+         ============================================================ */
+      function syncSlidersFromDsp() {
+        el.sliderSpeed.value = state.dsp.speed.toFixed(2);
+        el.sliderReverb.value = Math.round(state.dsp.reverbMix);
+        el.sliderBass.value = state.dsp.bassGain.toFixed(1);
+        el.sliderSpin.value = state.dsp.spinSpeed.toFixed(2);
+        el.sliderRain.value = Math.round(state.dsp.rainVol);
+        el.sliderVinyl.value = Math.round(state.dsp.vinylVol);
+        updateSliderReadouts();
+      }
+
+      function updateSliderReadouts() {
+        el.valSpeed.textContent = `${state.dsp.speed.toFixed(2)}x`;
+        el.valReverb.textContent = `${Math.round(state.dsp.reverbMix)}%`;
+        el.valBass.textContent = `${state.dsp.bassGain >= 0 ? "+" : ""}${state.dsp.bassGain.toFixed(1)} dB`;
+        el.valSpin.textContent = `${state.dsp.spinSpeed.toFixed(2)} Hz`;
+        el.valRain.textContent = `${Math.round(state.dsp.rainVol)}%`;
+        el.valVinyl.textContent = `${Math.round(state.dsp.vinylVol)}%`;
+      }
+
+      function markModifiedAndRefreshSummary() {
+        const base = buildEffectiveDsp(state.activePreset);
+        state.modified = (
+          Math.abs(state.dsp.speed - base.speed) > 0.004 ||
+          Math.round(state.dsp.reverbMix) !== Math.round(base.reverbMix) ||
+          Math.abs(state.dsp.bassGain - base.bassGain) > 0.05 ||
+          Math.abs(state.dsp.spinSpeed - base.spinSpeed) > 0.005 ||
+          Math.round(state.dsp.rainVol) !== Math.round(base.rainVol) ||
+          Math.round(state.dsp.vinylVol) !== Math.round(base.vinylVol)
+        );
+        syncActivePresetDisplay();
+        syncTransportUI();
+      }
+
+      function smoothSetParam(audioParam, val) {
+        if (!audioParam || !state.audioCtx) return;
+        audioParam.setTargetAtTime(val, state.audioCtx.currentTime, 0.028);
+      }
+
+      function refreshLiveHeadroom() {
+        if (state.activeNodeGraph && state.activeNodeGraph.params.inputTrim) {
+          smoothSetParam(state.activeNodeGraph.params.inputTrim, computeHeadroomGain(state.dsp));
+        }
+      }
+
+      let sliderRaf = null;
+      function scheduleSliderUi() {
+        if (sliderRaf) return;
+        sliderRaf = requestAnimationFrame(() => {
+          sliderRaf = null;
+          updateSliderReadouts();
+          markModifiedAndRefreshSummary();
+        });
+      }
+
+      el.sliderSpeed.addEventListener("input", () => {
+        const newSpeed = parseFloat(el.sliderSpeed.value);
+        if (state.isPlaying && state.audioCtx) {
+          state.sourceOffset = getCurrentSourcePosition();
+          state.playStartCtxTime = state.audioCtx.currentTime;
+        }
+        state.dsp.speed = newSpeed;
+        if (state.activeSource && state.audioCtx) {
+          state.activeSource.playbackRate.setTargetAtTime(newSpeed, state.audioCtx.currentTime, 0.024);
+        }
+        scheduleSliderUi();
+      });
+
+      el.sliderReverb.addEventListener("input", () => {
+        const val = parseFloat(el.sliderReverb.value);
+        state.dsp.reverbMix = val;
+        if (state.activeNodeGraph) {
+          const revFrac = clamp(val / 100, 0, 1);
+          smoothSetParam(state.activeNodeGraph.params.dryGain, clamp(1 - revFrac * 0.42, 0.35, 1));
+          const revParam = state.activeNodeGraph.params.reverbWet || (val > 0 ? state.activeNodeGraph.attachReverb(val) : null);
+          if (revParam) smoothSetParam(revParam, revFrac * 0.78);
+          refreshLiveHeadroom();
+        }
+        scheduleSliderUi();
+      });
+
+      el.sliderBass.addEventListener("input", () => {
+        const val = parseFloat(el.sliderBass.value);
+        state.dsp.bassGain = val;
+        if (state.activeNodeGraph) {
+          smoothSetParam(state.activeNodeGraph.params.bassGain, val);
+          refreshLiveHeadroom();
+        }
+        scheduleSliderUi();
+      });
+
+      el.sliderSpin.addEventListener("input", () => {
+        const val = parseFloat(el.sliderSpin.value);
+        const wasOff = state.dsp.spatialMode === "off" || state.dsp.spinSpeed <= 0.001;
+        state.dsp.spinSpeed = val;
+        if (val <= 0.005) {
+          if (state.dsp.spatialMode !== "off") {
+            state.dsp.spatialMode = "off";
+            delete spatialOverrides[state.activePreset.id];
+            saveSpatialOverrides();
+            renderPresetGridState();
+          }
+          if (state.isPlaying) startPlaybackAt(getCurrentSourcePosition());
+        } else if (wasOff) {
+          state.dsp.spatialMode = "8d";
+          state.dsp.spatialDepth = 0.92;
+          spatialOverrides[state.activePreset.id] = "8d";
+          saveSpatialOverrides();
+          renderPresetGridState();
+          if (state.isPlaying) startPlaybackAt(getCurrentSourcePosition());
+        } else if (state.isPlaying && state.activeNodeGraph && state.activeNodeGraph.params.panLfoFreqs.length > 0) {
+          state.activeNodeGraph.params.panLfoFreqs.forEach((p) => smoothSetParam(p, val));
+        }
+        scheduleSliderUi();
+      });
+
+      el.sliderRain.addEventListener("input", () => {
+        const val = parseFloat(el.sliderRain.value);
+        state.dsp.rainVol = val;
+        if (state.activeNodeGraph) {
+          const rainParam = state.activeNodeGraph.params.rainGain || (val > 0 ? state.activeNodeGraph.attachRain(val) : null);
+          if (rainParam) smoothSetParam(rainParam, (val / 100) * 0.34);
+          refreshLiveHeadroom();
+        }
+        scheduleSliderUi();
+      });
+
+      el.sliderVinyl.addEventListener("input", () => {
+        const val = parseFloat(el.sliderVinyl.value);
+        state.dsp.vinylVol = val;
+        if (state.activeNodeGraph) {
+          const vinylParam = state.activeNodeGraph.params.vinylGain || (val > 0 ? state.activeNodeGraph.attachVinyl(val) : null);
+          if (vinylParam) smoothSetParam(vinylParam, (val / 100) * 0.36);
+          refreshLiveHeadroom();
+        }
+        scheduleSliderUi();
+      });
+
+      // Reset EQ/speed/reverb/bass/ambience while preserving manual Off/8D/16D override
+      el.resetTuneBtn.addEventListener("click", () => {
+        state.dsp = buildEffectiveDsp(state.activePreset);
+        state.modified = false;
+        syncSlidersFromDsp();
+        syncActivePresetDisplay();
+        if (state.isPlaying) {
+          startPlaybackAt(getCurrentSourcePosition());
+        } else {
+          syncTransportUI();
+        }
+        showToast("Reset sliders to preset defaults.", "info");
+      });
+
+      el.fineTuneToggleBtn.addEventListener("click", () => {
+        const isOpen = el.finetuneDrawer.classList.toggle("open");
+        el.fineTuneToggleBtn.classList.toggle("active", isOpen);
+        el.fineTuneToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        el.finetuneDrawer.setAttribute("aria-hidden", String(!isOpen));
+      });
+
+      // Player spatial segmented control (Off | 8D | 16D)
+      el.playerSpatialSeg.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-mode]");
+        if (!btn) return;
+        applySpatialMode(state.activePreset.id, btn.dataset.mode, { updateLive: true });
+      });
+
+      /* ============================================================
+         14. TRANSPORT & WAVEFORM UI
+         ============================================================ */
+      el.playPauseBtn.addEventListener("click", togglePlayPause);
+
+      el.loopBtn.addEventListener("click", () => {
+        state.loop = !state.loop;
+        el.loopBtn.classList.toggle("active", state.loop);
+        el.loopBtn.setAttribute("aria-pressed", String(state.loop));
+        if (state.activeSource) state.activeSource.loop = state.loop;
+      });
+
+      function presetSummaryText(dsp) {
+        const parts = [`${dsp.speed.toFixed(2)}x`];
+        if (dsp.reverbMix > 0) parts.push(`${dsp.reverbType.charAt(0).toUpperCase() + dsp.reverbType.slice(1)} ${Math.round(dsp.reverbMix)}%`);
+        if (dsp.spatialMode !== "off" && dsp.spinSpeed > 0.01) parts.push(dsp.spatialMode.toUpperCase());
+        else if (dsp.bassGain >= 5) parts.push(`Bass +${dsp.bassGain.toFixed(0)}dB`);
+        else if (dsp.delayMix >= 18) parts.push(`Echo ${Math.round(dsp.delayMix)}%`);
+        else if (dsp.combMix > 0.1) parts.push("Comb");
+        return parts.join(" · ");
+      }
+
+      function syncActivePresetDisplay() {
+        el.activePresetName.textContent = state.activePreset.name;
+        el.activePresetSummary.textContent = presetSummaryText(state.dsp);
+        el.modifiedBadge.hidden = !state.modified;
+
+        const mode = state.dsp.spatialMode === "8d" || state.dsp.spatialMode === "16d"
+          ? state.dsp.spatialMode
+          : "off";
+        const isSpatial = mode !== "off" && state.dsp.spinSpeed > 0.01;
+        el.orbitIndicator.classList.toggle("spatial", isSpatial);
+        el.orbitLabel.textContent = isSpatial ? `${mode.toUpperCase()} Orbit` : "Stereo";
+
+        el.playerSpatialSeg.querySelectorAll("button[data-mode]").forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+
+        if (isSpatial && state.sourceBuffer) {
+          drawOrbit(0);
+        }
+      }
+
+      function syncTransportUI() {
+        el.playIcon.style.display = state.isPlaying ? "none" : "block";
+        el.pauseIcon.style.display = state.isPlaying ? "block" : "none";
+        el.playPauseBtn.setAttribute("aria-label", state.isPlaying ? "Pause audio" : "Play audio");
+
+        if (state.sourceBuffer) {
+          const curSrc = getCurrentSourcePosition();
+          const speed = Math.max(0.5, state.dsp.speed);
+          const totalOut = state.sourceBuffer.duration / speed;
+          const curOut = curSrc / speed;
+          el.currentTimeEl.textContent = formatTime(curOut);
+          el.durationTimeEl.textContent = formatTime(totalOut);
+          const pct = clamp((curSrc / Math.max(0.01, state.sourceBuffer.duration)) * 100, 0, 100);
+          el.waveformWrap.setAttribute("aria-valuenow", String(Math.round(pct)));
+        }
+      }
+
+      const THEME_STORAGE_KEY = "vengeaudio_theme_v1";
+      const VALID_THEMES = [
+        "lahore-midnight",
+        "truck-art-neon",
+        "multan-blue-pottery",
+        "northern-pine",
+        "karachi-dusk",
+        "coke-studio-stage",
+        "classic-oled-dark",
+        "daylight-studio"
+      ];
+      let themeColors = {
+        waveBar: "rgba(244, 243, 238, 0.22)",
+        waveFill: "rgba(36, 180, 126, 0.24)",
+        text: "#f4f3ee",
+        textSecondary: "#c9d0df",
+        textMuted: "#8e9ab3",
+        border: "#273454",
+        accentGreen: "#147850",
+        accentBright: "#24b47e"
+      };
+
+      function readThemeColors() {
+        try {
+          const cs = getComputedStyle(document.documentElement);
+          const pick = (name, fb) => (cs.getPropertyValue(name) || "").trim() || fb;
+          themeColors = {
+            waveBar: pick("--wave-bar", themeColors.waveBar),
+            waveFill: pick("--wave-fill", themeColors.waveFill),
+            text: pick("--text", themeColors.text),
+            textSecondary: pick("--text-secondary", themeColors.textSecondary),
+            textMuted: pick("--text-muted", themeColors.textMuted),
+            border: pick("--border", themeColors.border),
+            accentGreen: pick("--accent-green", themeColors.accentGreen),
+            accentBright: pick("--accent-bright", themeColors.accentBright)
+          };
+        } catch (_) {}
+      }
+
+      function applyTheme(themeId, persist = true) {
+        const clean = VALID_THEMES.includes(themeId) ? themeId : "daylight-studio";
+        document.documentElement.dataset.theme = clean;
+        if (el.themeSelect && el.themeSelect.value !== clean) el.themeSelect.value = clean;
+        if (persist) {
+          try { localStorage.setItem(THEME_STORAGE_KEY, clean); } catch (_) {}
+        }
+        readThemeColors();
+        state.waveformDirty = true;
+        if (state.sourceBuffer) {
+          drawWaveform();
+          if (state.dsp.spatialMode !== "off" && state.dsp.spinSpeed > 0.01) drawOrbit(0);
+        }
+      }
+
+      if (el.themeSelect) {
+        el.themeSelect.addEventListener("change", () => applyTheme(el.themeSelect.value, true));
+      }
+
+      // Cached static waveform + lightweight playhead overlay (HD 8490 / 9800GT friendly)
+      function rebuildWaveformCache(w, h, dpr) {
+        if (!state.waveCache) state.waveCache = document.createElement("canvas");
+        const cache = state.waveCache;
+        cache.width = w;
+        cache.height = h;
+        const cctx = cache.getContext("2d");
+        cctx.clearRect(0, 0, w, h);
+
+        const peaks = state.peaks;
+        if (!peaks || peaks.length === 0) return;
+
+        const barW = w / peaks.length;
+        const gap = Math.max(1.2 * dpr, barW * 0.28);
+        const drawW = Math.max(1.5 * dpr, barW - gap);
+        const centerY = h / 2;
+        const maxBarH = h * 0.78;
+
+        cctx.fillStyle = themeColors.waveBar;
+        for (let i = 0; i < peaks.length; i++) {
+          const x = i * barW + gap / 2;
+          const barH = Math.max(3 * dpr, peaks[i] * maxBarH);
+          cctx.fillRect(x, centerY - barH / 2, drawW, barH);
+        }
+
+        state.waveCacheW = w;
+        state.waveCacheH = h;
+        state.waveformDirty = false;
+      }
+
+      function drawWaveform() {
+        const canvas = el.waveformCanvas;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        const w = Math.floor(rect.width * dpr);
+        const h = Math.floor(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          state.waveformDirty = true;
+        }
+        if (state.waveformDirty || state.waveCacheW !== w || state.waveCacheH !== h) {
+          rebuildWaveformCache(w, h, dpr);
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, w, h);
+        if (state.waveCache) ctx.drawImage(state.waveCache, 0, 0);
+
+        const progress = state.sourceBuffer
+          ? clamp(getCurrentSourcePosition() / Math.max(0.01, state.sourceBuffer.duration), 0, 1)
+          : 0;
+        const headX = progress * w;
+
+        if (headX > 0) {
+          ctx.fillStyle = themeColors.waveFill;
+          ctx.fillRect(0, 0, headX, h);
+        }
+        ctx.fillStyle = themeColors.text;
+        ctx.fillRect(Math.max(0, headX - dpr), 0, Math.max(2, dpr * 1.5), h);
+      }
+
+      function drawOrbit(dtSec) {
+        const canvas = el.orbitCanvas;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const radius = 48;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const isSpatial = state.dsp.spatialMode !== "off" && state.dsp.spinSpeed > 0.01;
+        if (state.isPlaying && isSpatial && !prefersReducedMotion) {
+          state.orbitPhase = (state.orbitPhase + dtSec * Math.PI * 2 * state.dsp.spinSpeed) % (Math.PI * 2);
+        }
+
+        let energy = 0;
+        if (state.isPlaying && state.analyser) {
+          if (!state.analyserBins || state.analyserBins.length !== state.analyser.frequencyBinCount) {
+            state.analyserBins = new Uint8Array(state.analyser.frequencyBinCount);
+          }
+          state.analyser.getByteFrequencyData(state.analyserBins);
+          let sum = 0;
+          for (let i = 0; i < 12; i++) sum += state.analyserBins[i];
+          energy = sum / (12 * 255);
+        }
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = isSpatial ? themeColors.accentBright : themeColors.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = "600 13px system-ui, sans-serif";
+        ctx.fillStyle = themeColors.textMuted;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("L", cx - radius - 11, cy);
+        ctx.fillText("R", cx + radius + 11, cy);
+
+        ctx.save();
+        const scale = 1 + energy * 0.12;
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        ctx.beginPath();
+        ctx.arc(0, 1, 13, Math.PI, 0);
+        ctx.strokeStyle = isSpatial ? themeColors.text : themeColors.textSecondary;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.fillStyle = isSpatial ? themeColors.accentBright : themeColors.textSecondary;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(-16, 0, 6, 13, 3);
+          ctx.roundRect(10, 0, 6, 13, 3);
+        } else {
+          ctx.rect(-16, 0, 6, 13);
+          ctx.rect(10, 0, 6, 13);
+        }
+        ctx.fill();
+        ctx.restore();
+
+        if (isSpatial) {
+          const is16d = state.dsp.spatialMode === "16d";
+          const x = cx + Math.sin(state.orbitPhase) * radius * state.dsp.spatialDepth;
+          const y = is16d ? cy - Math.cos(state.orbitPhase) * radius * 0.88 : cy;
+          const dotSize = is16d ? 7 + Math.cos(state.orbitPhase) * 2.2 : 7.5;
+
+          ctx.fillStyle = themeColors.accentGreen;
+          ctx.beginPath();
+          ctx.arc(x, y, dotSize + 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = themeColors.text;
+          ctx.beginPath();
+          ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Pointer scrubbing
+      function scrubFromClientX(clientX) {
+        if (!state.sourceBuffer) return;
+        const rect = el.waveformWrap.getBoundingClientRect();
+        const frac = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+        seekTo(frac * state.sourceBuffer.duration);
+      }
+
+      el.waveformWrap.addEventListener("pointerdown", (e) => {
+        if (!state.sourceBuffer) return;
+        state.draggingScrub = true;
+        el.waveformWrap.setPointerCapture(e.pointerId);
+        scrubFromClientX(e.clientX);
+      });
+
+      el.waveformWrap.addEventListener("pointermove", (e) => {
+        const rect = el.waveformWrap.getBoundingClientRect();
+        const frac = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+        if (state.sourceBuffer) {
+          el.waveformTooltip.style.left = `${frac * 100}%`;
+          const hoverOut = (frac * state.sourceBuffer.duration) / Math.max(0.5, state.dsp.speed);
+          el.waveformTooltip.textContent = formatTime(hoverOut);
+        }
+        if (state.draggingScrub) {
+          scrubFromClientX(e.clientX);
+        }
+      });
+
+      el.waveformWrap.addEventListener("pointerup", () => {
+        state.draggingScrub = false;
+      });
+
+      el.waveformWrap.addEventListener("keydown", (e) => {
+        if (!state.sourceBuffer) return;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          seekTo(getCurrentSourcePosition() + 5);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          seekTo(getCurrentSourcePosition() - 5);
+        }
+      });
+
+      // Lightweight animation loop (runs ONLY while playing — saves old GPUs)
+      function ensureRafLoop() {
+        if (state.rafId !== null) return;
+        state.lastFrameTime = performance.now();
+        state.rafId = requestAnimationFrame(rafTick);
+      }
+
+      function rafTick(now) {
+        state.rafId = null;
+        const dt = Math.min(0.1, (now - state.lastFrameTime) / 1000);
+        state.lastFrameTime = now;
+        if (state.sourceBuffer && state.isPlaying) {
+          syncTransportUI();
+          drawWaveform();
+          if (state.dsp.spatialMode !== "off" && state.dsp.spinSpeed > 0.01) {
+            drawOrbit(dt);
+          }
+          state.rafId = requestAnimationFrame(rafTick);
+        }
+      }
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          state.waveformDirty = true;
+          drawWaveform();
+        }, 120);
+      });
+
+      /* ============================================================
+         15. ANIMATED OFFLINE WAV EXPORT (WITH CANCEL SUPPORT)
+         ============================================================ */
+      const EXPORT_STAGES = [
+        "Decoding & Gain Staging",
+        "Rendering DSP & Spatial",
+        "Encoding 16-bit WAV",
+        "Ready to Save"
+      ];
+      let activeExportJobId = 0;
+
+      function setExportProgressUI(pct, stageIdx) {
+        const clamped = clamp(Math.round(pct), 0, 100);
+        const frac = (clamped / 100).toFixed(3);
+        el.exportProgressBar.style.transform = `scaleX(${frac})`;
+        el.exportTrackFill.style.transform = `scaleX(${frac})`;
+        el.exportPctLabel.textContent = `${clamped}%`;
+        el.exportStageLabel.textContent = EXPORT_STAGES[stageIdx] || EXPORT_STAGES[0];
+        el.exportWavLabel.textContent = clamped >= 100 ? "Ready" : `Saving ${clamped}%`;
+        el.exportStagesRow.querySelectorAll("[data-stage]").forEach((node) => {
+          const idx = parseInt(node.dataset.stage, 10);
+          node.classList.toggle("done", idx < stageIdx || (clamped >= 100 && idx <= stageIdx));
+          node.classList.toggle("current", idx === stageIdx && clamped < 100);
+        });
+      }
+
+      function hideExportProgressUI() {
+        el.exportProgressPanel.classList.remove("visible");
+        el.exportWavBtn.disabled = false;
+        el.exportWavLabel.textContent = "Download WAV";
+        el.exportProgressBar.style.transform = "scaleX(0)";
+        el.exportTrackFill.style.transform = "scaleX(0)";
+        el.exportPctLabel.textContent = "0%";
+        state.exporting = false;
+      }
+
+      el.exportCancelBtn.addEventListener("click", () => {
+        if (!state.exporting) return;
+        activeExportJobId += 1;
+        hideExportProgressUI();
+        showToast("WAV export cancelled.", "info");
+      });
+
+      el.exportWavBtn.addEventListener("click", async () => {
+        if (!state.sourceBuffer || state.exporting) return;
+        const jobId = ++activeExportJobId;
+        const isCancelled = () => jobId !== activeExportJobId;
+
+        state.exporting = true;
+        el.exportWavBtn.disabled = true;
+        el.exportProgressPanel.classList.add("visible");
+        setExportProgressUI(4, 0);
+
+        let visualProg = 18;
+        let progTimer = null;
+
+        try {
+          const srcBuf = state.sourceBuffer;
+          const sr = srcBuf.sampleRate;
+          const dsp = { ...state.dsp };
+          const presetName = state.activePreset.name;
+          const isModified = state.modified;
+          const trackName = state.trackName;
+          const speed = Math.max(0.5, dsp.speed);
+          const tailSec = dsp.reverbMix > 0 || dsp.delayMix > 0 ? clamp(Math.max(dsp.reverbTime * 0.65, dsp.delayTime * 2), 0.6, 3.2) : 0.25;
+          const totalSec = srcBuf.duration / speed + tailSec;
+          const totalFrames = Math.ceil(totalSec * sr);
+
+          await new Promise((r) => setTimeout(r, 60));
+          if (isCancelled()) return;
+          setExportProgressUI(18, 1);
+
+          progTimer = setInterval(() => {
+            if (isCancelled()) {
+              clearInterval(progTimer);
+              return;
+            }
+            visualProg = Math.min(70, visualProg + 5);
+            setExportProgressUI(visualProg, 1);
+          }, 120);
+
+          const off = new OfflineAudioContext(2, totalFrames, sr);
+          const src = off.createBufferSource();
+          src.buffer = srcBuf;
+          src.playbackRate.setValueAtTime(speed, 0);
+
+          const graph = buildDspChain(off, src, dsp, {
+            isOffline: true,
+            totalDuration: totalSec,
+            phaseOffset: 0
+          });
+          graph.outputNode.connect(off.destination);
+          src.start(0);
+
+          const rendered = await off.startRendering();
+          clearInterval(progTimer);
+          progTimer = null;
+          if (isCancelled()) return;
+
+          setExportProgressUI(72, 2);
+          await new Promise((r) => setTimeout(r, 20));
+          if (isCancelled()) return;
+
+          const wavBlob = await encodeWav16Async(rendered, {
+            isCancelled,
+            onProgress: (frac) => {
+              if (!isCancelled()) setExportProgressUI(72 + frac * 24, 2);
+            }
+          });
+          if (!wavBlob || isCancelled()) return;
+
+          setExportProgressUI(100, 3);
+          const songSlug = slugify(trackName);
+          const presetSlug = slugify(presetName + (isModified ? "-Custom" : ""));
+          const fileName = `${songSlug}-${presetSlug}-VengeAudio.wav`;
+
+          const url = URL.createObjectURL(wavBlob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+          showToast(`Saved ${fileName}`, "success");
+          setTimeout(() => {
+            if (jobId === activeExportJobId) hideExportProgressUI();
+          }, 900);
+        } catch (err) {
+          if (progTimer) clearInterval(progTimer);
+          if (!isCancelled()) {
+            hideExportProgressUI();
+            showError("WAV export failed. Try a shorter audio clip or reload the page.");
+            showToast("Export failed — see message above.", "error");
+          }
+        }
+      });
+
+      /* ============================================================
+         16. PRESET BROWSER (FILTER, SEARCH, FAVORITES, RANDOM)
+         ============================================================ */
+      function saveFavorites() {
+        try {
+          localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favorites)));
+        } catch (_) {}
+      }
+
+      function getFilteredPresets() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return PRESETS.filter((p) => {
+          if (state.category === "Favorites" && !favorites.has(p.id)) return false;
+          if (state.category !== "All" && state.category !== "Favorites" && p.category !== state.category) return false;
+          if (!q) return true;
+          const hay = `${p.name} ${p.category} ${p.desc} ${p.dsp.spatialMode} ${p.dsp.reverbType}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderFilterChips() {
+        el.filterChips.innerHTML = "";
+        CATEGORIES.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.category === cat ? " active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(state.category === cat));
+          btn.textContent = cat === "Favorites" ? `Favorites (${favorites.size})` : cat;
+          btn.addEventListener("click", () => {
+            state.category = cat;
+            renderFilterChips();
+            renderPresetGrid();
+          });
+          el.filterChips.appendChild(btn);
+        });
+      }
+
+      function renderPresetGridState() {
+        const cards = el.presetGrid.querySelectorAll(".preset-card");
+        cards.forEach((card) => {
+          const id = card.dataset.id;
+          const isActive = state.activePreset && state.activePreset.id === id;
+          const mode = getSpatialMode(id);
+          const isSpatialOn = mode !== "off";
+          card.classList.toggle("active", isActive);
+
+          const presetObj = PRESET_MAP.get(id);
+          if (presetObj) {
+            const specEl = card.querySelector(".preset-specs");
+            if (specEl) {
+              specEl.textContent = presetSummaryText(buildEffectiveDsp(presetObj));
+            }
+            const catEl = card.querySelector(".preset-category");
+            if (catEl) {
+              const badge = isSpatialOn ? '<span class="mini-orbit" aria-hidden="true"></span>' : "";
+              catEl.innerHTML = badge + escapeHtml(presetObj.category);
+            }
+          }
+
+          card.querySelectorAll(".spatial-seg button[data-mode]").forEach((sBtn) => {
+            const activeMode = sBtn.dataset.mode === mode;
+            sBtn.classList.toggle("active", activeMode);
+            sBtn.setAttribute("aria-pressed", String(activeMode));
+          });
+
+          const pBtn = card.querySelector(".preview-btn");
+          if (pBtn) {
+            const label = pBtn.querySelector("span");
+            const icon = pBtn.querySelector("svg");
+            const playingThis = isActive && state.isPlaying;
+            if (label) label.textContent = playingThis ? "Playing" : (isActive ? "Active" : "Preview");
+            if (icon) {
+              icon.innerHTML = playingThis
+                ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+                : '<polygon points="6 4 20 12 6 20 6 4"/>';
+            }
+          }
+        });
+      }
+
+      // Single delegated click listener on presetGrid (saves ~984 closure allocations)
+      el.presetGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".preset-card");
+        if (!card) return;
+        const preset = PRESET_MAP.get(card.dataset.id);
+        if (!preset) return;
+
+        const favBtn = e.target.closest(".fav-btn");
+        if (favBtn) {
+          e.stopPropagation();
+          if (favorites.has(preset.id)) {
+            favorites.delete(preset.id);
+          } else {
+            favorites.add(preset.id);
+          }
+          saveFavorites();
+          renderFilterChips();
+          if (state.category === "Favorites") {
+            renderPresetGrid();
+          } else {
+            const nowFav = favorites.has(preset.id);
+            favBtn.classList.toggle("favorited", nowFav);
+            favBtn.setAttribute("aria-pressed", String(nowFav));
+            favBtn.setAttribute("aria-label", nowFav ? "Remove from favorites" : "Add to favorites");
+            const svg = favBtn.querySelector("svg");
+            if (svg) svg.setAttribute("fill", nowFav ? "currentColor" : "none");
+          }
+          return;
+        }
+
+        const segBtn = e.target.closest(".spatial-seg button[data-mode]");
+        if (segBtn) {
+          e.stopPropagation();
+          applySpatialMode(preset.id, segBtn.dataset.mode, { updateLive: true });
+          return;
+        }
+
+        const previewBtn = e.target.closest(".preview-btn");
+        if (previewBtn) {
+          e.stopPropagation();
+          applyPreset(preset, { autoPlay: true, toggleIfSame: true });
+          return;
+        }
+
+        applyPreset(preset, { autoPlay: Boolean(state.sourceBuffer), toggleIfSame: false });
+      });
+
+      function renderPresetGrid() {
+        const items = getFilteredPresets();
+        el.presetCount.textContent = `${items.length} of ${PRESETS.length} presets`;
+        el.presetGrid.innerHTML = "";
+
+        if (items.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML = state.category === "Favorites"
+            ? "<strong>No favorites yet</strong><span>Tap the heart icon on any mood card to save your go-to presets here.</span>"
+            : "<strong>No matching presets</strong><span>Try clearing your search or choosing another category.</span>";
+          el.presetGrid.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        items.forEach((preset) => {
+          const isActive = state.activePreset && state.activePreset.id === preset.id;
+          const isFav = favorites.has(preset.id);
+          const playingThis = isActive && state.isPlaying;
+          const mode = getSpatialMode(preset.id);
+          const isSpatial = mode !== "off";
+          const effectiveDsp = buildEffectiveDsp(preset);
+
+          const card = document.createElement("article");
+          card.className = "preset-card" + (isActive ? " active" : "");
+          card.dataset.id = preset.id;
+
+          const orbitBadge = isSpatial ? '<span class="mini-orbit" aria-hidden="true"></span>' : "";
+
+          card.innerHTML = `
+            <div class="preset-card-top">
+              <div class="preset-title-block">
+                <span class="preset-category">${orbitBadge}${escapeHtml(preset.category)}</span>
+                <h4 class="preset-name">${escapeHtml(preset.name)}</h4>
+                <p class="preset-desc">${escapeHtml(preset.desc)}</p>
+              </div>
+              <button class="fav-btn ${isFav ? "favorited" : ""}" type="button" aria-label="${isFav ? "Remove from favorites" : "Add to favorites"}" aria-pressed="${isFav}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="preset-card-controls">
+              <span class="preset-specs tabular">${escapeHtml(presetSummaryText(effectiveDsp))}</span>
+              <div class="spatial-seg" role="group" aria-label="Spatial mode for ${escapeHtml(preset.name)}">
+                <button type="button" data-mode="off" class="${mode === "off" ? "active" : ""}" aria-pressed="${mode === "off"}">Off</button>
+                <button type="button" data-mode="8d" class="${mode === "8d" ? "active" : ""}" aria-pressed="${mode === "8d"}">8D</button>
+                <button type="button" data-mode="16d" class="${mode === "16d" ? "active" : ""}" aria-pressed="${mode === "16d"}">16D</button>
+              </div>
+            </div>
+            <div class="preset-card-footer">
+              <button class="preview-btn" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  ${playingThis
+                    ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+                    : '<polygon points="6 4 20 12 6 20 6 4"/>'}
+                </svg>
+                <span>${playingThis ? "Playing" : (isActive ? "Active" : "Preview")}</span>
+              </button>
+            </div>
+          `;
+
+          frag.appendChild(card);
+        });
+
+        el.presetGrid.appendChild(frag);
+      }
+
+      // Debounced search bindings (smooth on older CPUs/GPUs)
+      let searchTimer = null;
+      el.searchInput.addEventListener("input", () => {
+        const val = el.searchInput.value;
+        el.searchClearBtn.classList.toggle("visible", val.length > 0);
+        if (searchTimer) clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.searchQuery = val;
+          renderPresetGrid();
+        }, 120);
+      });
+
+      el.searchClearBtn.addEventListener("click", () => {
+        if (searchTimer) clearTimeout(searchTimer);
+        el.searchInput.value = "";
+        state.searchQuery = "";
+        el.searchClearBtn.classList.remove("visible");
+        el.searchInput.focus();
+        renderPresetGrid();
+      });
+
+      // Random Mood
+      el.randomMoodBtn.addEventListener("click", () => {
+        const pool = getFilteredPresets();
+        const source = pool.length > 1 ? pool : PRESETS;
+        let pick = source[Math.floor(Math.random() * source.length)];
+        if (source.length > 1 && state.activePreset && pick.id === state.activePreset.id) {
+          pick = source[(source.indexOf(pick) + 1) % source.length];
+        }
+        applyPreset(pick, { autoPlay: Boolean(state.sourceBuffer) });
+        showToast(`Random mood: ${pick.name}`, "info");
+
+        const card = el.presetGrid.querySelector(`.preset-card[data-id="${CSS.escape(pick.id)}"]`);
+        if (card) card.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
+      });
+
+      /* ============================================================
+         17. KEYBOARD SHORTCUTS
+         ============================================================ */
+      window.addEventListener("keydown", (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+        if (e.key === "/" && !inField) {
+          e.preventDefault();
+          el.searchInput.focus();
+          el.searchInput.select();
+          return;
+        }
+
+        if (e.key === "Escape" && document.activeElement === el.searchInput) {
+          if (state.searchQuery) {
+            el.searchInput.value = "";
+            state.searchQuery = "";
+            el.searchClearBtn.classList.remove("visible");
+            renderPresetGrid();
+          } else {
+            el.searchInput.blur();
+          }
+          return;
+        }
+
+        if (e.code === "Space" && !inField && tag !== "BUTTON") {
+          e.preventDefault();
+          togglePlayPause();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state.rafId !== null) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        } else if (!document.hidden && state.isPlaying && state.sourceBuffer) {
+          ensureRafLoop();
+        }
+      });
+
+      window.addEventListener("error", (e) => {
+        if (el.errorBanner && el.errorText) {
+          el.errorText.textContent = "Startup error: " + (e.message || "Unexpected error");
+          el.errorBanner.classList.add("visible");
+        }
+      });
+
+      /* ============================================================
+         18. INITIALIZE UI
+         ============================================================ */
+      try {
+        applyTheme(document.documentElement.dataset.theme || "daylight-studio", false);
+        syncSlidersFromDsp();
+        syncActivePresetDisplay();
+        renderFilterChips();
+        renderPresetGrid();
+      } catch (err) {
+        if (el.errorBanner && el.errorText) {
+          el.errorText.textContent = "Startup error: " + (err && err.message ? err.message : "Failed to initialize studio");
+          el.errorBanner.classList.add("visible");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

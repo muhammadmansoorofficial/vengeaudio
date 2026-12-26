@@ -1,0 +1,6 @@
+{
+  "name": "VengeAudio by EnderPearlPilot",
+  "description": "Single-file browser audio studio with 220+ presets for 8D/16D spatial audio, slowed and reverb, Desi vibes, voice moods, live preview, and 16-bit WAV export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
